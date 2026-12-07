@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: pantry-manager-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pantry_user
+      POSTGRES_PASSWORD: pantry_local_password
+      POSTGRES_DB: pantry_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pantry_user -d pantry_manager"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
