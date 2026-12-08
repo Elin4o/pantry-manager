@@ -50,10 +50,18 @@ const user_entity_1 = require("../users/entities/user.entity");
 const household_entity_1 = require("../households/entities/household.entity");
 const household_member_entity_1 = require("../households/entities/household-member.entity");
 const household_role_enum_1 = require("../households/enums/household-role.enum");
+const jwt_1 = require("@nestjs/jwt");
+const config_1 = require("@nestjs/config");
+const crypto_1 = require("crypto");
+const refresh_token_entity_1 = require("./entities/refresh-token.entity");
 let AuthService = class AuthService {
     dataSource;
-    constructor(dataSource) {
+    jwtService;
+    config;
+    constructor(dataSource, jwtService, config) {
         this.dataSource = dataSource;
+        this.jwtService = jwtService;
+        this.config = config;
     }
     async register(dto) {
         const passwordHash = await argon2.hash(dto.password);
@@ -85,10 +93,72 @@ let AuthService = class AuthService {
             throw error;
         }
     }
+    async login(dto) {
+        const user = await this.dataSource
+            .getRepository(user_entity_1.User)
+            .createQueryBuilder('user')
+            .addSelect('user.passwordHash')
+            .where('user.email = :email', { email: dto.email })
+            .getOne();
+        if (!user || !(await argon2.verify(user.passwordHash, dto.password))) {
+            throw new common_1.UnauthorizedException('Invalid credentials');
+        }
+        return this.issueTokens(user.id, this.dataSource.manager);
+    }
+    async me(userId) {
+        const user = await this.dataSource
+            .getRepository(user_entity_1.User)
+            .findOneBy({ id: userId });
+        if (!user) {
+            throw new common_1.UnauthorizedException('Invalid credentials');
+        }
+        return { id: user.id, email: user.email, displayName: user.displayName };
+    }
+    async refresh(dto) {
+        const [id, secret] = dto.refreshToken.split('.');
+        const tokenHash = this.hashToken(secret);
+        const tokens = await this.dataSource.transaction(async (manager) => {
+            const stored = await manager.findOneBy(refresh_token_entity_1.RefreshToken, { id, tokenHash });
+            if (!stored)
+                return null;
+            const { affected } = await manager.delete(refresh_token_entity_1.RefreshToken, { id });
+            if (affected !== 1 || stored.expiresAt < new Date())
+                return null;
+            return this.issueTokens(stored.userId, manager);
+        });
+        if (!tokens)
+            throw new common_1.UnauthorizedException();
+        return tokens;
+    }
+    async logout(dto) {
+        const [id, secret] = dto.refreshToken.split('.');
+        await this.dataSource.manager.delete(refresh_token_entity_1.RefreshToken, {
+            id,
+            tokenHash: this.hashToken(secret),
+        });
+    }
+    async issueTokens(userId, manager) {
+        const secret = (0, crypto_1.randomBytes)(32).toString('base64url');
+        const days = Number(this.config.getOrThrow('REFRESH_TOKEN_DAYS'));
+        const stored = await manager.save(manager.create(refresh_token_entity_1.RefreshToken, {
+            userId,
+            tokenHash: this.hashToken(secret),
+            expiresAt: new Date(Date.now() + days * 24 * 60 * 60 * 1000),
+        }));
+        return {
+            accessToken: await this.jwtService.signAsync({ sub: userId }),
+            RefreshToken: `${stored.id}.${secret}`,
+        };
+    }
+    hashToken(secret) {
+        return (0, crypto_1.createHash)('sha256').update(secret).digest('hex');
+    }
 };
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [typeorm_1.DataSource])
+    __metadata("design:paramtypes", [typeorm_1.DataSource,
+        jwt_1.JwtService,
+        config_1.ConfigService])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

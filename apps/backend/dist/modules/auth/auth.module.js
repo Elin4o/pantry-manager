@@ -12,12 +12,26 @@ const typeorm_1 = require("@nestjs/typeorm");
 const refresh_token_entity_1 = require("./entities/refresh-token.entity");
 const auth_service_1 = require("./auth.service");
 const auth_controller_1 = require("./auth.controller");
+const jwt_1 = require("@nestjs/jwt");
+const config_1 = require("@nestjs/config");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([refresh_token_entity_1.RefreshToken])],
+        imports: [
+            typeorm_1.TypeOrmModule.forFeature([refresh_token_entity_1.RefreshToken]),
+            jwt_1.JwtModule.registerAsync({
+                global: true,
+                inject: [config_1.ConfigService],
+                useFactory: (config) => ({
+                    secret: config.getOrThrow('JWT_SECRET'),
+                    signOptions: {
+                        expiresIn: Number(config.getOrThrow('JWT_EXPIRES_IN_SECONDS')),
+                    },
+                }),
+            }),
+        ],
         providers: [auth_service_1.AuthService],
         controllers: [auth_controller_1.AuthController],
     })

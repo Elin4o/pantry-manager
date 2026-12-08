@@ -17,6 +17,7 @@ const auth_module_1 = require("./modules/auth/auth.module");
 const households_module_1 = require("./modules/households/households.module");
 const pantry_module_1 = require("./modules/pantry/pantry.module");
 const shopping_module_1 = require("./modules/shopping/shopping.module");
+const throttler_1 = require("@nestjs/throttler");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -39,6 +40,7 @@ exports.AppModule = AppModule = __decorate([
                     synchronize: false,
                 }),
             }),
+            throttler_1.ThrottlerModule.forRoot({ throttlers: [{ ttl: 60_000, limit: 10 }] }),
             users_module_1.UsersModule,
             auth_module_1.AuthModule,
             households_module_1.HouseholdsModule,

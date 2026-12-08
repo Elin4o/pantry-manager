@@ -1,5 +1,8 @@
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import * as jwtAuthGuard from './guards/jwt-auth.guard';
+import { RefreshTokenDto } from './dto/refresh-token.dto';
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
@@ -8,4 +11,18 @@ export declare class AuthController {
         email: string;
         displayName: string;
     }>;
+    login(dto: LoginDto): Promise<{
+        accessToken: string;
+        RefreshToken: string;
+    }>;
+    me(user: jwtAuthGuard.AuthUser): Promise<{
+        id: string;
+        email: string;
+        displayName: string;
+    }>;
+    refresh(dto: RefreshTokenDto): Promise<{
+        accessToken: string;
+        RefreshToken: string;
+    }>;
+    logout(dto: RefreshTokenDto): Promise<void>;
 }

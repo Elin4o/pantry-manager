@@ -8,6 +8,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { HouseholdsModule } from './modules/households/households.module';
 import { PantryModule } from './modules/pantry/pantry.module';
 import { ShoppingModule } from './modules/shopping/shopping.module';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ShoppingModule } from './modules/shopping/shopping.module';
         synchronize: false,
       }),
     }),
+    ThrottlerModule.forRoot({ throttlers: [{ ttl: 60_000, limit: 10 }] }),
     UsersModule,
     AuthModule,
     HouseholdsModule,
