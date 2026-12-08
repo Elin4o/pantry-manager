@@ -13,7 +13,7 @@ export declare class AuthController {
     }>;
     login(dto: LoginDto): Promise<{
         accessToken: string;
-        RefreshToken: string;
+        refreshToken: string;
     }>;
     me(user: jwtAuthGuard.AuthUser): Promise<{
         id: string;
@@ -22,7 +22,7 @@ export declare class AuthController {
     }>;
     refresh(dto: RefreshTokenDto): Promise<{
         accessToken: string;
-        RefreshToken: string;
+        refreshToken: string;
     }>;
     logout(dto: RefreshTokenDto): Promise<void>;
 }

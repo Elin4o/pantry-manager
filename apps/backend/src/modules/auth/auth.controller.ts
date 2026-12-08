@@ -39,12 +39,14 @@ export class AuthController {
 
   @Post('refresh')
   @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
   refresh(@Body() dto: RefreshTokenDto) {
     return this.authService.refresh(dto);
   }
 
   @Post('logout')
   @HttpCode(204)
+  @UseGuards(ThrottlerGuard)
   logout(@Body() dto: RefreshTokenDto) {
     return this.authService.logout(dto);
   }

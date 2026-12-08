@@ -133,7 +133,7 @@ export class AuthService {
 
     return {
       accessToken: await this.jwtService.signAsync({ sub: userId }),
-      RefreshToken: `${stored.id}.${secret}`,
+      refreshToken: `${stored.id}.${secret}`,
     };
   }
 

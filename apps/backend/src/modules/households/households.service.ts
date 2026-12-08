@@ -1,0 +1,43 @@
+import { DataSource } from 'typeorm';
+import { Injectable } from '@nestjs/common';
+import { HouseholdMember } from './entities/household-member.entity';
+import { Household } from './entities/household.entity';
+import { CreateHouseholdDto } from './dto/create-household.dto';
+import { HouseholdRole } from './enums/household-role.enum';
+
+@Injectable()
+export class HouseholdsService {
+  constructor(private readonly dataSource: DataSource) {}
+
+  async findMine(userId: string) {
+    const memberships = await this.dataSource.manager.find(HouseholdMember, {
+      where: { userId },
+      relations: { household: true },
+      order: { createdAt: 'ASC' },
+    });
+    return memberships.map(({ household, role }) => ({
+      id: household.id,
+      name: household.name,
+      role,
+    }));
+  }
+
+  findOne(id: string) {
+    return this.dataSource.manager.findOneByOrFail(Household, { id });
+  }
+
+  create(userId: string, dto: CreateHouseholdDto) {
+    return this.dataSource.transaction(async (manager) => {
+      const household = await manager.save(
+        manager.create(Household, { name: dto.name }),
+      );
+      await manager.save(
+        manager.create(HouseholdMember, {
+          userId,
+          householdId: household.id,
+          role: HouseholdRole.OWNER,
+        }),
+      );
+    });
+  }
+}

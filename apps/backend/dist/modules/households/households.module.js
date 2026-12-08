@@ -11,12 +11,17 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const household_member_entity_1 = require("./entities/household-member.entity");
 const household_entity_1 = require("./entities/household.entity");
+const households_service_1 = require("./households.service");
+const households_controller_1 = require("./households.controller");
 let HouseholdsModule = class HouseholdsModule {
 };
 exports.HouseholdsModule = HouseholdsModule;
 exports.HouseholdsModule = HouseholdsModule = __decorate([
     (0, common_1.Module)({
         imports: [typeorm_1.TypeOrmModule.forFeature([household_entity_1.Household, household_member_entity_1.HouseholdMember])],
+        providers: [households_service_1.HouseholdsService],
+        controllers: [households_controller_1.HouseholdsController],
+        exports: [typeorm_1.TypeOrmModule],
     })
 ], HouseholdsModule);
 //# sourceMappingURL=households.module.js.map

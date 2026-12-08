@@ -16,7 +16,7 @@ export declare class AuthService {
     }>;
     login(dto: LoginDto): Promise<{
         accessToken: string;
-        RefreshToken: string;
+        refreshToken: string;
     }>;
     me(userId: string): Promise<{
         id: string;
@@ -25,7 +25,7 @@ export declare class AuthService {
     }>;
     refresh(dto: RefreshTokenDto): Promise<{
         accessToken: string;
-        RefreshToken: string;
+        refreshToken: string;
     }>;
     logout(dto: RefreshTokenDto): Promise<void>;
     private issueTokens;
