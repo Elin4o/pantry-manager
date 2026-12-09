@@ -9,29 +9,38 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AppController = void 0;
+exports.HealthController = void 0;
 const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
-const app_service_1 = require("./app.service");
-let AppController = class AppController {
-    appService;
-    constructor(appService) {
-        this.appService = appService;
+const typeorm_1 = require("typeorm");
+let HealthController = class HealthController {
+    dataSource;
+    constructor(dataSource) {
+        this.dataSource = dataSource;
     }
-    getHello() {
-        return this.appService.getHello();
+    async check() {
+        try {
+            await this.dataSource.query('SELECT 1');
+            return { status: 'ok', database: 'up' };
+        }
+        catch {
+            throw new common_1.ServiceUnavailableException({
+                status: 'error',
+                database: 'down',
+            });
+        }
     }
 };
-exports.AppController = AppController;
+exports.HealthController = HealthController;
 __decorate([
     (0, common_1.Get)(),
-    openapi.ApiResponse({ status: 200, type: String }),
+    openapi.ApiResponse({ status: 200 }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", String)
-], AppController.prototype, "getHello", null);
-exports.AppController = AppController = __decorate([
-    (0, common_1.Controller)(),
-    __metadata("design:paramtypes", [app_service_1.AppService])
-], AppController);
-//# sourceMappingURL=app.controller.js.map
+    __metadata("design:returntype", Promise)
+], HealthController.prototype, "check", null);
+exports.HealthController = HealthController = __decorate([
+    (0, common_1.Controller)('health'),
+    __metadata("design:paramtypes", [typeorm_1.DataSource])
+], HealthController);
+//# sourceMappingURL=health.controller.js.map

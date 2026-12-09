@@ -8,8 +8,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
-const app_controller_1 = require("./app.controller");
-const app_service_1 = require("./app.service");
 const config_1 = require("@nestjs/config");
 const typeorm_1 = require("@nestjs/typeorm");
 const users_module_1 = require("./modules/users/users.module");
@@ -18,6 +16,8 @@ const households_module_1 = require("./modules/households/households.module");
 const pantry_module_1 = require("./modules/pantry/pantry.module");
 const shopping_module_1 = require("./modules/shopping/shopping.module");
 const throttler_1 = require("@nestjs/throttler");
+const env_validation_1 = require("./config/env.validation");
+const health_controller_1 = require("./health/health.controller");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -27,6 +27,7 @@ exports.AppModule = AppModule = __decorate([
             config_1.ConfigModule.forRoot({
                 isGlobal: true,
                 envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+                validate: env_validation_1.validateEnv,
             }),
             typeorm_1.TypeOrmModule.forRootAsync({
                 inject: [config_1.ConfigService],
@@ -48,8 +49,8 @@ exports.AppModule = AppModule = __decorate([
             pantry_module_1.PantryModule,
             shopping_module_1.ShoppingModule,
         ],
-        controllers: [app_controller_1.AppController],
-        providers: [app_service_1.AppService],
+        controllers: [health_controller_1.HealthController],
+        providers: [],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
