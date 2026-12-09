@@ -13,6 +13,7 @@ import * as jwtAuthGuard from './guards/jwt-auth.guard';
 import { CurrentUser } from './decorators/current-user.decorator';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { ThrottlerGuard } from '@nestjs/throttler';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -32,6 +33,7 @@ export class AuthController {
   }
 
   @Get('me')
+  @ApiBearerAuth()
   @UseGuards(jwtAuthGuard.JwtAuthGuard)
   me(@CurrentUser() user: jwtAuthGuard.AuthUser) {
     return this.authService.me(user.id);

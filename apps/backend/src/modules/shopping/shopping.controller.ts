@@ -18,8 +18,10 @@ import { CreateListItemDto } from './dto/create-list-item.dto';
 import { CreateShoppingListDto } from './dto/create-shopping-list.dto';
 import { UpdateListItemDto } from './dto/update-list-item.dto';
 import { ShoppingService } from './shopping.service';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('households/:householdId/shopping-lists')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard, HouseholdMemberGuard)
 export class ShoppingController {
   constructor(private readonly shopping: ShoppingService) {}

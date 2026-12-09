@@ -46,12 +46,14 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.HouseholdsController = void 0;
+const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const jwtAuthGuard = __importStar(require("../auth/guards/jwt-auth.guard"));
 const households_service_1 = require("./households.service");
 const current_user_decorator_1 = require("../auth/decorators/current-user.decorator");
 const create_household_dto_1 = require("./dto/create-household.dto");
 const household_member_guard_1 = require("./guards/household-member.guard");
+const swagger_1 = require("@nestjs/swagger");
 let HouseholdsController = class HouseholdsController {
     householdsService;
     constructor(householdsService) {
@@ -70,6 +72,7 @@ let HouseholdsController = class HouseholdsController {
 exports.HouseholdsController = HouseholdsController;
 __decorate([
     (0, common_1.Get)(),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -77,6 +80,7 @@ __decorate([
 ], HouseholdsController.prototype, "findMine", null);
 __decorate([
     (0, common_1.Post)(),
+    openapi.ApiResponse({ status: 201 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -86,6 +90,7 @@ __decorate([
 __decorate([
     (0, common_1.Get)(':householdId'),
     (0, common_1.UseGuards)(household_member_guard_1.HouseholdMemberGuard),
+    openapi.ApiResponse({ status: 200, type: require("./entities/household.entity").Household }),
     __param(0, (0, common_1.Param)('householdId')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
@@ -93,6 +98,7 @@ __decorate([
 ], HouseholdsController.prototype, "findOne", null);
 exports.HouseholdsController = HouseholdsController = __decorate([
     (0, common_1.Controller)('households'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwtAuthGuard.JwtAuthGuard),
     __metadata("design:paramtypes", [households_service_1.HouseholdsService])
 ], HouseholdsController);

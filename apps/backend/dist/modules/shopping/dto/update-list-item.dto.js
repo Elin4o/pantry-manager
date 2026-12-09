@@ -10,13 +10,17 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateListItemDto = void 0;
-const mapped_types_1 = require("@nestjs/mapped-types");
+const openapi = require("@nestjs/swagger");
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const create_list_item_dto_1 = require("./create-list-item.dto");
-class UpdateListItemDto extends (0, mapped_types_1.PartialType)(create_list_item_dto_1.CreateListItemDto, {
+class UpdateListItemDto extends (0, swagger_1.PartialType)(create_list_item_dto_1.CreateListItemDto, {
     skipNullProperties: false,
 }) {
     isCompleted;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { isCompleted: { required: false, type: () => Boolean } };
+    }
 }
 exports.UpdateListItemDto = UpdateListItemDto;
 __decorate([

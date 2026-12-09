@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MyPantryController = exports.PantryController = void 0;
+const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const current_user_decorator_1 = require("../auth/decorators/current-user.decorator");
 const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
@@ -22,6 +23,7 @@ const create_pantry_item_dto_1 = require("./dto/create-pantry-item.dto");
 const pantry_query_dto_1 = require("./dto/pantry-query.dto");
 const update_pantry_item_dto_1 = require("./dto/update-pantry-item.dto");
 const pantry_service_1 = require("./pantry.service");
+const swagger_1 = require("@nestjs/swagger");
 let PantryController = class PantryController {
     pantry;
     constructor(pantry) {
@@ -49,6 +51,7 @@ let PantryController = class PantryController {
 exports.PantryController = PantryController;
 __decorate([
     (0, common_1.Get)(),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
@@ -57,6 +60,7 @@ __decorate([
 ], PantryController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Post)(),
+    openapi.ApiResponse({ status: 201, type: require("./entities/pantry-item.entity").PantryItem }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, current_user_decorator_1.CurrentUser)()),
     __param(2, (0, common_1.Body)()),
@@ -66,6 +70,7 @@ __decorate([
 ], PantryController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(':id'),
+    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -74,6 +79,7 @@ __decorate([
 ], PantryController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
+    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
@@ -83,6 +89,7 @@ __decorate([
 ], PantryController.prototype, "update", null);
 __decorate([
     (0, common_1.Patch)(':id/status'),
+    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
@@ -93,6 +100,7 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.HttpCode)(204),
+    openapi.ApiResponse({ status: 204 }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -101,6 +109,7 @@ __decorate([
 ], PantryController.prototype, "remove", null);
 exports.PantryController = PantryController = __decorate([
     (0, common_1.Controller)('households/:householdId/pantry-items'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, household_member_guard_1.HouseholdMemberGuard),
     __metadata("design:paramtypes", [pantry_service_1.PantryService])
 ], PantryController);
@@ -116,6 +125,7 @@ let MyPantryController = class MyPantryController {
 exports.MyPantryController = MyPantryController;
 __decorate([
     (0, common_1.Get)(),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
@@ -124,6 +134,7 @@ __decorate([
 ], MyPantryController.prototype, "findAll", null);
 exports.MyPantryController = MyPantryController = __decorate([
     (0, common_1.Controller)('pantry-items'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     __metadata("design:paramtypes", [pantry_service_1.PantryService])
 ], MyPantryController);

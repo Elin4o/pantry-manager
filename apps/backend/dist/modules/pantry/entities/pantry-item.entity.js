@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PantryItem = void 0;
+const openapi = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const unit_enum_1 = require("../../../common/enums/unit.enum");
 const storage_location_enum_1 = require("../enums/storage-location.enum");
@@ -34,6 +35,9 @@ let PantryItem = class PantryItem extends app_base_entity_1.AppBaseEntity {
     statusChangedAt;
     createdById;
     createdBy;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { householdId: { required: true, type: () => String }, household: { required: true, type: () => require("../../households/entities/household.entity").Household }, name: { required: true, type: () => String }, category: { required: true, enum: require("../enums/category.enum").Category }, quantity: { required: true, type: () => Number }, unit: { required: true, enum: require("../../../common/enums/unit.enum").Unit }, packageSize: { required: true, type: () => Number, nullable: true }, packageUnit: { required: true, nullable: true, enum: require("../../../common/enums/unit.enum").Unit }, location: { required: true, enum: require("../enums/storage-location.enum").StorageLocation }, expirationDate: { required: true, type: () => String, nullable: true }, status: { required: true, enum: require("../enums/item-status.enum").ItemStatus }, statusChangedAt: { required: true, type: () => Date, nullable: true }, createdById: { required: true, type: () => String, nullable: true }, createdBy: { required: true, type: () => require("../../users/entities/user.entity").User, nullable: true } };
+    }
 };
 exports.PantryItem = PantryItem;
 __decorate([

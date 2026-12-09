@@ -10,12 +10,16 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Household = void 0;
+const openapi = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const app_base_entity_1 = require("../../../common/entities/app-base.entity");
 const household_member_entity_1 = require("./household-member.entity");
 let Household = class Household extends app_base_entity_1.AppBaseEntity {
     name;
     members;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { name: { required: true, type: () => String }, members: { required: true, type: () => [require("./household-member.entity").HouseholdMember] } };
+    }
 };
 exports.Household = Household;
 __decorate([

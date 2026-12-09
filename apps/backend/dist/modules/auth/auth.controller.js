@@ -46,6 +46,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthController = void 0;
+const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const auth_service_1 = require("./auth.service");
 const register_dto_1 = require("./dto/register.dto");
@@ -54,6 +55,7 @@ const jwtAuthGuard = __importStar(require("./guards/jwt-auth.guard"));
 const current_user_decorator_1 = require("./decorators/current-user.decorator");
 const refresh_token_dto_1 = require("./dto/refresh-token.dto");
 const throttler_1 = require("@nestjs/throttler");
+const swagger_1 = require("@nestjs/swagger");
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
@@ -79,6 +81,7 @@ exports.AuthController = AuthController;
 __decorate([
     (0, common_1.Post)('register'),
     (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
+    openapi.ApiResponse({ status: 201 }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [register_dto_1.RegisterDto]),
@@ -88,6 +91,7 @@ __decorate([
     (0, common_1.Post)('login'),
     (0, common_1.HttpCode)(200),
     (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [login_dto_1.LoginDto]),
@@ -95,7 +99,9 @@ __decorate([
 ], AuthController.prototype, "login", null);
 __decorate([
     (0, common_1.Get)('me'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwtAuthGuard.JwtAuthGuard),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -105,6 +111,7 @@ __decorate([
     (0, common_1.Post)('refresh'),
     (0, common_1.HttpCode)(200),
     (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [refresh_token_dto_1.RefreshTokenDto]),
@@ -114,6 +121,7 @@ __decorate([
     (0, common_1.Post)('logout'),
     (0, common_1.HttpCode)(204),
     (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
+    openapi.ApiResponse({ status: 204 }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [refresh_token_dto_1.RefreshTokenDto]),

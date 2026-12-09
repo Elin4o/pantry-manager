@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ShoppingListItem = void 0;
+const openapi = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const unit_enum_1 = require("../../../common/enums/unit.enum");
 const decimal_transformer_1 = require("../../../common/transformers/decimal.transformer");
@@ -22,6 +23,9 @@ let ShoppingListItem = class ShoppingListItem extends app_base_entity_1.AppBaseE
     quantity;
     unit;
     isCompleted;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { shoppingListId: { required: true, type: () => String }, shoppingList: { required: true, type: () => require("./shopping-list.entity").ShoppingList }, name: { required: true, type: () => String }, quantity: { required: true, type: () => Number }, unit: { required: true, enum: require("../../../common/enums/unit.enum").Unit }, isCompleted: { required: true, type: () => Boolean } };
+    }
 };
 exports.ShoppingListItem = ShoppingListItem;
 __decorate([

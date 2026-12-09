@@ -20,8 +20,10 @@ import { CreatePantryItemDto } from './dto/create-pantry-item.dto';
 import { PantryQueryDto } from './dto/pantry-query.dto';
 import { UpdatePantryItemDto } from './dto/update-pantry-item.dto';
 import { PantryService } from './pantry.service';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('households/:householdId/pantry-items')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard, HouseholdMemberGuard)
 export class PantryController {
   constructor(private readonly pantry: PantryService) {}
@@ -80,6 +82,7 @@ export class PantryController {
 }
 
 @Controller('pantry-items')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 export class MyPantryController {
   constructor(private readonly pantry: PantryService) {}

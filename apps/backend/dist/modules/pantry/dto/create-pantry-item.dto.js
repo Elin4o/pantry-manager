@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreatePantryItemDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const unit_enum_1 = require("../../../common/enums/unit.enum");
@@ -24,6 +25,9 @@ class CreatePantryItemDto {
     packageUnit;
     location;
     expirationDate;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { name: { required: true, type: () => String, minLength: 1, maxLength: 120 }, category: { required: false, enum: require("../enums/category.enum").Category }, quantity: { required: true, type: () => Number, minimum: 0, maximum: 9999999 }, unit: { required: true, enum: require("../../../common/enums/unit.enum").Unit }, packageSize: { required: false, type: () => Number, nullable: true, minimum: 0.001, maximum: 9999999 }, packageUnit: { required: false, nullable: true, enum: require("../../../common/enums/unit.enum").Unit, enum: [unit_enum_1.Unit.G, unit_enum_1.Unit.KG, unit_enum_1.Unit.ML, unit_enum_1.Unit.L] }, location: { required: false, enum: require("../enums/storage-location.enum").StorageLocation }, expirationDate: { required: false, type: () => String, nullable: true, pattern: "^\\d{4}-\\d{2}-\\d{2}$" } };
+    }
 }
 exports.CreatePantryItemDto = CreatePantryItemDto;
 __decorate([

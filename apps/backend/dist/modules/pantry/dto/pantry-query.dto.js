@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PantryQueryDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const category_enum_1 = require("../enums/category.enum");
@@ -23,6 +24,9 @@ class PantryQueryDto {
     expiringInDays;
     page;
     limit;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { status: { required: false, enum: require("../enums/item-status.enum").ItemStatus }, category: { required: false, enum: require("../enums/category.enum").Category }, location: { required: false, enum: require("../enums/storage-location.enum").StorageLocation }, search: { required: false, type: () => String, maxLength: 120 }, expiringInDays: { required: false, type: () => Number, minimum: 0, maximum: 365 }, page: { required: false, type: () => Number, minimum: 1, maximum: 10000 }, limit: { required: false, type: () => Number, minimum: 1, maximum: 100 } };
+    }
 }
 exports.PantryQueryDto = PantryQueryDto;
 __decorate([

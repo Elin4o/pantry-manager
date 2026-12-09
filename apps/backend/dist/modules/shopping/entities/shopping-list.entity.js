@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ShoppingList = void 0;
+const openapi = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const app_base_entity_1 = require("../../../common/entities/app-base.entity");
 const household_entity_1 = require("../../households/entities/household.entity");
@@ -19,6 +20,9 @@ let ShoppingList = class ShoppingList extends app_base_entity_1.AppBaseEntity {
     household;
     name;
     items;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { householdId: { required: true, type: () => String }, household: { required: true, type: () => require("../../households/entities/household.entity").Household }, name: { required: true, type: () => String }, items: { required: true, type: () => [require("./shopping-list-item.entity").ShoppingListItem] } };
+    }
 };
 exports.ShoppingList = ShoppingList;
 __decorate([

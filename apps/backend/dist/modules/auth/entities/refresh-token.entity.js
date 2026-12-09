@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RefreshToken = void 0;
+const openapi = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const app_base_entity_1 = require("../../../common/entities/app-base.entity");
 const user_entity_1 = require("../../users/entities/user.entity");
@@ -18,6 +19,9 @@ let RefreshToken = class RefreshToken extends app_base_entity_1.AppBaseEntity {
     user;
     tokenHash;
     expiresAt;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { userId: { required: true, type: () => String }, user: { required: true, type: () => require("../../users/entities/user.entity").User }, tokenHash: { required: true, type: () => String }, expiresAt: { required: true, type: () => Date } };
+    }
 };
 exports.RefreshToken = RefreshToken;
 __decorate([
