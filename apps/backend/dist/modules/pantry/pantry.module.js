@@ -10,12 +10,17 @@ exports.PantryModule = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const pantry_item_entity_1 = require("./entities/pantry-item.entity");
+const pantry_service_1 = require("./pantry.service");
+const pantry_controller_1 = require("./pantry.controller");
+const households_module_1 = require("../households/households.module");
 let PantryModule = class PantryModule {
 };
 exports.PantryModule = PantryModule;
 exports.PantryModule = PantryModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([pantry_item_entity_1.PantryItem])],
+        imports: [typeorm_1.TypeOrmModule.forFeature([pantry_item_entity_1.PantryItem]), households_module_1.HouseholdsModule],
+        providers: [pantry_service_1.PantryService],
+        controllers: [pantry_controller_1.PantryController, pantry_controller_1.MyPantryController],
     })
 ], PantryModule);
 //# sourceMappingURL=pantry.module.js.map
