@@ -4,12 +4,13 @@ import { HouseholdMember } from './entities/household-member.entity';
 import { Household } from './entities/household.entity';
 import { CreateHouseholdDto } from './dto/create-household.dto';
 import { HouseholdRole } from './enums/household-role.enum';
+import { HouseholdSummaryDto } from './dto/household-summary.dto';
 
 @Injectable()
 export class HouseholdsService {
   constructor(private readonly dataSource: DataSource) {}
 
-  async findMine(userId: string) {
+  async findMine(userId: string): Promise<HouseholdSummaryDto[]> {
     const memberships = await this.dataSource.manager.find(HouseholdMember, {
       where: { userId },
       relations: { household: true },

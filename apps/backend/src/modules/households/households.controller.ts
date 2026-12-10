@@ -6,6 +6,7 @@ import type { AuthUser } from '../auth/guards/jwt-auth.guard';
 import { CreateHouseholdDto } from './dto/create-household.dto';
 import { HouseholdMemberGuard } from './guards/household-member.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { HouseholdSummaryDto } from './dto/household-summary.dto';
 
 @Controller('households')
 @ApiBearerAuth()
@@ -14,7 +15,7 @@ export class HouseholdsController {
   constructor(private readonly householdsService: HouseholdsService) {}
 
   @Get()
-  findMine(@CurrentUser() user: AuthUser) {
+  findMine(@CurrentUser() user: AuthUser): Promise<HouseholdSummaryDto[]> {
     return this.householdsService.findMine(user.id);
   }
 

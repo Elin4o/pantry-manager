@@ -17,6 +17,7 @@ import { createHash, randomBytes } from 'crypto';
 import { EntityManager } from 'typeorm';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
+import { TokenResponseDto, UserResponseDto } from './dto/auth-response.dto';
 
 @Injectable()
 export class AuthService {
@@ -26,7 +27,7 @@ export class AuthService {
     private readonly config: ConfigService,
   ) {}
 
-  async register(dto: RegisterDto) {
+  async register(dto: RegisterDto): Promise<UserResponseDto> {
     const passwordHash = await argon2.hash(dto.password);
 
     try {
@@ -67,7 +68,7 @@ export class AuthService {
     }
   }
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto): Promise<TokenResponseDto> {
     const user = await this.dataSource
       .getRepository(User)
       .createQueryBuilder('user')
@@ -82,7 +83,7 @@ export class AuthService {
     return this.issueTokens(user.id, this.dataSource.manager);
   }
 
-  async me(userId: string) {
+  async me(userId: string): Promise<UserResponseDto> {
     const user = await this.dataSource
       .getRepository(User)
       .findOneBy({ id: userId });
@@ -94,7 +95,7 @@ export class AuthService {
     return { id: user.id, email: user.email, displayName: user.displayName };
   }
 
-  async refresh(dto: RefreshTokenDto) {
+  async refresh(dto: RefreshTokenDto): Promise<TokenResponseDto> {
     const [id, secret] = dto.refreshToken.split('.');
     const tokenHash = this.hashToken(secret);
 
@@ -119,7 +120,10 @@ export class AuthService {
     });
   }
 
-  private async issueTokens(userId: string, manager: EntityManager) {
+  private async issueTokens(
+    userId: string,
+    manager: EntityManager,
+  ): Promise<TokenResponseDto> {
     const secret = randomBytes(32).toString('base64url');
     const days = Number(this.config.getOrThrow('REFRESH_TOKEN_DAYS'));
 

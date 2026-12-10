@@ -72,11 +72,11 @@ let HouseholdsController = class HouseholdsController {
 exports.HouseholdsController = HouseholdsController;
 __decorate([
     (0, common_1.Get)(),
-    openapi.ApiResponse({ status: 200 }),
+    openapi.ApiResponse({ status: 200, type: [require("./dto/household-summary.dto").HouseholdSummaryDto] }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], HouseholdsController.prototype, "findMine", null);
 __decorate([
     (0, common_1.Post)(),
