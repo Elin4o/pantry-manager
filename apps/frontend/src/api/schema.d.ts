@@ -312,56 +312,21 @@ export interface components {
         CreateHouseholdDto: {
             name: string;
         };
-        User: {
-            email: string;
-            passwordHash: string;
-            displayName: string;
-            memberships: components["schemas"]["HouseholdMember"][];
+        HouseholdResponseDto: {
             id: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
-        };
-        Household: {
             name: string;
-            members: components["schemas"]["HouseholdMember"][];
+        };
+        PantryItemResponseDto: {
             id: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
-        };
-        HouseholdMember: {
-            userId: string;
             householdId: string;
-            user: components["schemas"]["User"];
-            household: components["schemas"]["Household"];
-            /** @enum {string} */
-            role: "owner" | "member";
-            id: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        CreatePantryItemDto: {
-            name: string;
-            /** @enum {string} */
-            category?: "dairy" | "meat" | "produce" | "bakery" | "dry" | "canned" | "drinks" | "other";
-            quantity: number;
-            /** @enum {string} */
-            unit: "piece" | "g" | "kg" | "ml" | "l";
-            packageSize?: number | null;
-            /** @enum {string|null} */
-            packageUnit?: "g" | "kg" | "ml" | "l" | null;
-            /** @enum {string} */
-            location?: "pantry" | "fridge" | "freezer";
-            expirationDate?: string | null;
-        };
-        PantryItem: {
-            householdId: string;
-            household: components["schemas"]["Household"];
             name: string;
             /** @enum {string} */
             category: "dairy" | "meat" | "produce" | "bakery" | "dry" | "canned" | "drinks" | "other";
@@ -379,12 +344,26 @@ export interface components {
             /** Format: date-time */
             statusChangedAt: string | null;
             createdById: string | null;
-            createdBy: components["schemas"]["User"] | null;
-            id: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
+        };
+        PantryListResponseDto: {
+            data: components["schemas"]["PantryItemResponseDto"][];
+            total: number;
+            page: number;
+            limit: number;
+        };
+        CreatePantryItemDto: {
+            name: string;
+            /** @enum {string} */
+            category?: "dairy" | "meat" | "produce" | "bakery" | "dry" | "canned" | "drinks" | "other";
+            quantity: number;
+            /** @enum {string} */
+            unit: "piece" | "g" | "kg" | "ml" | "l";
+            packageSize?: number | null;
+            /** @enum {string|null} */
+            packageUnit?: "g" | "kg" | "ml" | "l" | null;
+            /** @enum {string} */
+            location?: "pantry" | "fridge" | "freezer";
+            expirationDate?: string | null;
         };
         UpdatePantryItemDto: {
             name?: string;
@@ -404,33 +383,40 @@ export interface components {
             /** @enum {string} */
             status: "active" | "consumed" | "discarded";
         };
-        ShoppingList: {
-            householdId: string;
-            household: components["schemas"]["Household"];
-            name: string;
-            items: components["schemas"]["ShoppingListItem"][];
+        ShoppingListResponseDto: {
             id: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+            householdId: string;
+            name: string;
         };
-        ShoppingListItem: {
+        CreateShoppingListDto: {
+            name: string;
+        };
+        ShoppingListItemResponseDto: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
             shoppingListId: string;
-            shoppingList: components["schemas"]["ShoppingList"];
             name: string;
             quantity: number;
             /** @enum {string} */
             unit: "piece" | "g" | "kg" | "ml" | "l";
             isCompleted: boolean;
+        };
+        ShoppingListDetailDto: {
             id: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
-        };
-        CreateShoppingListDto: {
+            householdId: string;
             name: string;
+            items: components["schemas"]["ShoppingListItemResponseDto"][];
         };
         CreateListItemDto: {
             name: string;
@@ -444,6 +430,9 @@ export interface components {
             /** @enum {string} */
             unit?: "piece" | "g" | "kg" | "ml" | "l";
             isCompleted?: boolean;
+        };
+        TransferResultDto: {
+            transferred: number;
         };
     };
     responses: never;
@@ -616,7 +605,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["HouseholdResponseDto"];
+                };
             };
         };
     };
@@ -636,7 +627,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Household"];
+                    "application/json": components["schemas"]["HouseholdResponseDto"];
                 };
             };
         };
@@ -664,7 +655,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PantryListResponseDto"];
+                };
             };
         };
     };
@@ -688,7 +681,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PantryItem"];
+                    "application/json": components["schemas"]["PantryItemResponseDto"];
                 };
             };
         };
@@ -710,7 +703,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PantryItem"];
+                    "application/json": components["schemas"]["PantryItemResponseDto"];
                 };
             };
         };
@@ -756,7 +749,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PantryItem"];
+                    "application/json": components["schemas"]["PantryItemResponseDto"];
                 };
             };
         };
@@ -782,7 +775,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PantryItem"];
+                    "application/json": components["schemas"]["PantryItemResponseDto"];
                 };
             };
         };
@@ -808,7 +801,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PantryListResponseDto"];
+                };
             };
         };
     };
@@ -828,7 +823,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingList"][];
+                    "application/json": components["schemas"]["ShoppingListResponseDto"][];
                 };
             };
         };
@@ -853,7 +848,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingList"];
+                    "application/json": components["schemas"]["ShoppingListResponseDto"];
                 };
             };
         };
@@ -875,7 +870,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingList"];
+                    "application/json": components["schemas"]["ShoppingListDetailDto"];
                 };
             };
         };
@@ -921,7 +916,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingList"];
+                    "application/json": components["schemas"]["ShoppingListResponseDto"];
                 };
             };
         };
@@ -947,7 +942,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingListItem"];
+                    "application/json": components["schemas"]["ShoppingListItemResponseDto"];
                 };
             };
         };
@@ -995,7 +990,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShoppingListItem"];
+                    "application/json": components["schemas"]["ShoppingListItemResponseDto"];
                 };
             };
         };
@@ -1016,7 +1011,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["TransferResultDto"];
+                };
             };
         };
     };

@@ -51,51 +51,51 @@ let PantryController = class PantryController {
 exports.PantryController = PantryController;
 __decorate([
     (0, common_1.Get)(),
-    openapi.ApiResponse({ status: 200 }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/pantry-response.dto").PantryListResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, pantry_query_dto_1.PantryQueryDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], PantryController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Post)(),
-    openapi.ApiResponse({ status: 201, type: require("./entities/pantry-item.entity").PantryItem }),
+    openapi.ApiResponse({ status: 201, type: require("./dto/pantry-response.dto").PantryItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, current_user_decorator_1.CurrentUser)()),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, Object, create_pantry_item_dto_1.CreatePantryItemDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], PantryController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/pantry-response.dto").PantryItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], PantryController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/pantry-response.dto").PantryItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, update_pantry_item_dto_1.UpdatePantryItemDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], PantryController.prototype, "update", null);
 __decorate([
     (0, common_1.Patch)(':id/status'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/pantry-item.entity").PantryItem }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/pantry-response.dto").PantryItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, change_status_dto_1.ChangeStatusDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], PantryController.prototype, "changeStatus", null);
 __decorate([
     (0, common_1.Delete)(':id'),
@@ -125,12 +125,12 @@ let MyPantryController = class MyPantryController {
 exports.MyPantryController = MyPantryController;
 __decorate([
     (0, common_1.Get)(),
-    openapi.ApiResponse({ status: 200 }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/pantry-response.dto").PantryListResponseDto }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object, pantry_query_dto_1.PantryQueryDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], MyPantryController.prototype, "findAll", null);
 exports.MyPantryController = MyPantryController = __decorate([
     (0, common_1.Controller)('pantry-items'),

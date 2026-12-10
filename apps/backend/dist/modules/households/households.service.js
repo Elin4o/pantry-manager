@@ -43,6 +43,7 @@ let HouseholdsService = class HouseholdsService {
                 householdId: household.id,
                 role: household_role_enum_1.HouseholdRole.OWNER,
             }));
+            return household;
         });
     }
 };

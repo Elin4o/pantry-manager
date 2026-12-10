@@ -7,5 +7,5 @@ export declare class HouseholdsService {
     constructor(dataSource: DataSource);
     findMine(userId: string): Promise<HouseholdSummaryDto[]>;
     findOne(id: string): Promise<Household>;
-    create(userId: string, dto: CreateHouseholdDto): Promise<void>;
+    create(userId: string, dto: CreateHouseholdDto): Promise<Household>;
 }

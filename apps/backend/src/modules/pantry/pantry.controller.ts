@@ -21,6 +21,10 @@ import { PantryQueryDto } from './dto/pantry-query.dto';
 import { UpdatePantryItemDto } from './dto/update-pantry-item.dto';
 import { PantryService } from './pantry.service';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import {
+  PantryItemResponseDto,
+  PantryListResponseDto,
+} from './dto/pantry-response.dto';
 
 @Controller('households/:householdId/pantry-items')
 @ApiBearerAuth()
@@ -32,7 +36,7 @@ export class PantryController {
   findAll(
     @Param('householdId') householdId: string,
     @Query() query: PantryQueryDto,
-  ) {
+  ): Promise<PantryListResponseDto> {
     return this.pantry.findAll({ householdId }, query);
   }
 
@@ -41,7 +45,7 @@ export class PantryController {
     @Param('householdId') householdId: string,
     @CurrentUser() user: AuthUser,
     @Body() dto: CreatePantryItemDto,
-  ) {
+  ): Promise<PantryItemResponseDto> {
     return this.pantry.create(householdId, user.id, dto);
   }
 
@@ -49,7 +53,7 @@ export class PantryController {
   findOne(
     @Param('householdId') householdId: string,
     @Param('id', ParseUUIDPipe) id: string,
-  ) {
+  ): Promise<PantryItemResponseDto> {
     return this.pantry.findOne(householdId, id);
   }
 
@@ -58,7 +62,7 @@ export class PantryController {
     @Param('householdId') householdId: string,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdatePantryItemDto,
-  ) {
+  ): Promise<PantryItemResponseDto> {
     return this.pantry.update(householdId, id, dto);
   }
 
@@ -67,7 +71,7 @@ export class PantryController {
     @Param('householdId') householdId: string,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: ChangeStatusDto,
-  ) {
+  ): Promise<PantryItemResponseDto> {
     return this.pantry.changeStatus(householdId, id, dto.status);
   }
 
@@ -88,7 +92,10 @@ export class MyPantryController {
   constructor(private readonly pantry: PantryService) {}
 
   @Get()
-  findAll(@CurrentUser() user: AuthUser, @Query() query: PantryQueryDto) {
+  findAll(
+    @CurrentUser() user: AuthUser,
+    @Query() query: PantryQueryDto,
+  ): Promise<PantryListResponseDto> {
     return this.pantry.findAll({ userId: user.id }, query);
   }
 }

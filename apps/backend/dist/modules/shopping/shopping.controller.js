@@ -59,39 +59,39 @@ let ShoppingController = class ShoppingController {
 exports.ShoppingController = ShoppingController;
 __decorate([
     (0, common_1.Get)(),
-    openapi.ApiResponse({ status: 200, type: [require("./entities/shopping-list.entity").ShoppingList] }),
+    openapi.ApiResponse({ status: 200, type: [require("./dto/shopping-response.dto").ShoppingListResponseDto] }),
     __param(0, (0, common_1.Param)('householdId')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "findLists", null);
 __decorate([
     (0, common_1.Post)(),
-    openapi.ApiResponse({ status: 201, type: require("./entities/shopping-list.entity").ShoppingList }),
+    openapi.ApiResponse({ status: 201, type: require("./dto/shopping-response.dto").ShoppingListResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, create_shopping_list_dto_1.CreateShoppingListDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "createList", null);
 __decorate([
     (0, common_1.Get)(':listId'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/shopping-list.entity").ShoppingList }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/shopping-response.dto").ShoppingListDetailDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('listId', common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "findList", null);
 __decorate([
     (0, common_1.Patch)(':listId'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/shopping-list.entity").ShoppingList }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/shopping-response.dto").ShoppingListResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('listId', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, create_shopping_list_dto_1.CreateShoppingListDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "renameList", null);
 __decorate([
     (0, common_1.Delete)(':listId'),
@@ -105,24 +105,24 @@ __decorate([
 ], ShoppingController.prototype, "removeList", null);
 __decorate([
     (0, common_1.Post)(':listId/items'),
-    openapi.ApiResponse({ status: 201, type: require("./entities/shopping-list-item.entity").ShoppingListItem }),
+    openapi.ApiResponse({ status: 201, type: require("./dto/shopping-response.dto").ShoppingListItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('listId', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, create_list_item_dto_1.CreateListItemDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "addItem", null);
 __decorate([
     (0, common_1.Patch)(':listId/items/:itemId'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/shopping-list-item.entity").ShoppingListItem }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/shopping-response.dto").ShoppingListItemResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('listId', common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Param)('itemId', common_1.ParseUUIDPipe)),
     __param(3, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, String, update_list_item_dto_1.UpdateListItemDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "updateItem", null);
 __decorate([
     (0, common_1.Delete)(':listId/items/:itemId'),
@@ -138,13 +138,13 @@ __decorate([
 __decorate([
     (0, common_1.Post)(':listId/transfer'),
     (0, common_1.HttpCode)(200),
-    openapi.ApiResponse({ status: 200 }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/shopping-response.dto").TransferResultDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __param(1, (0, common_1.Param)('listId', common_1.ParseUUIDPipe)),
     __param(2, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String, Object]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ShoppingController.prototype, "transfer", null);
 exports.ShoppingController = ShoppingController = __decorate([
     (0, common_1.Controller)('households/:householdId/shopping-lists'),

@@ -7,6 +7,7 @@ import { CreateHouseholdDto } from './dto/create-household.dto';
 import { HouseholdMemberGuard } from './guards/household-member.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { HouseholdSummaryDto } from './dto/household-summary.dto';
+import { HouseholdResponseDto } from './dto/household-response.dto';
 
 @Controller('households')
 @ApiBearerAuth()
@@ -20,13 +21,18 @@ export class HouseholdsController {
   }
 
   @Post()
-  create(@CurrentUser() user: AuthUser, @Body() dto: CreateHouseholdDto) {
+  create(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: CreateHouseholdDto,
+  ): Promise<HouseholdResponseDto> {
     return this.householdsService.create(user.id, dto);
   }
 
   @Get(':householdId')
   @UseGuards(HouseholdMemberGuard)
-  findOne(@Param('householdId') householdId: string) {
+  findOne(
+    @Param('householdId') householdId: string,
+  ): Promise<HouseholdResponseDto> {
     return this.householdsService.findOne(householdId);
   }
 }

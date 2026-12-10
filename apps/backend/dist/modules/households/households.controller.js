@@ -80,21 +80,21 @@ __decorate([
 ], HouseholdsController.prototype, "findMine", null);
 __decorate([
     (0, common_1.Post)(),
-    openapi.ApiResponse({ status: 201 }),
+    openapi.ApiResponse({ status: 201, type: require("./dto/household-response.dto").HouseholdResponseDto }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object, create_household_dto_1.CreateHouseholdDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], HouseholdsController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(':householdId'),
     (0, common_1.UseGuards)(household_member_guard_1.HouseholdMemberGuard),
-    openapi.ApiResponse({ status: 200, type: require("./entities/household.entity").Household }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/household-response.dto").HouseholdResponseDto }),
     __param(0, (0, common_1.Param)('householdId')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], HouseholdsController.prototype, "findOne", null);
 exports.HouseholdsController = HouseholdsController = __decorate([
     (0, common_1.Controller)('households'),

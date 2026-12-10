@@ -19,6 +19,12 @@ import { CreateShoppingListDto } from './dto/create-shopping-list.dto';
 import { UpdateListItemDto } from './dto/update-list-item.dto';
 import { ShoppingService } from './shopping.service';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ShoppingListDetailDto,
+  ShoppingListItemResponseDto,
+  ShoppingListResponseDto,
+  TransferResultDto,
+} from './dto/shopping-response.dto';
 
 @Controller('households/:householdId/shopping-lists')
 @ApiBearerAuth()
@@ -27,7 +33,9 @@ export class ShoppingController {
   constructor(private readonly shopping: ShoppingService) {}
 
   @Get()
-  findLists(@Param('householdId') householdId: string) {
+  findLists(
+    @Param('householdId') householdId: string,
+  ): Promise<ShoppingListResponseDto[]> {
     return this.shopping.findLists(householdId);
   }
 
@@ -35,7 +43,7 @@ export class ShoppingController {
   createList(
     @Param('householdId') householdId: string,
     @Body() dto: CreateShoppingListDto,
-  ) {
+  ): Promise<ShoppingListResponseDto> {
     return this.shopping.createList(householdId, dto);
   }
 
@@ -43,7 +51,7 @@ export class ShoppingController {
   findList(
     @Param('householdId') householdId: string,
     @Param('listId', ParseUUIDPipe) listId: string,
-  ) {
+  ): Promise<ShoppingListDetailDto> {
     return this.shopping.findList(householdId, listId);
   }
 
@@ -52,7 +60,7 @@ export class ShoppingController {
     @Param('householdId') householdId: string,
     @Param('listId', ParseUUIDPipe) listId: string,
     @Body() dto: CreateShoppingListDto,
-  ) {
+  ): Promise<ShoppingListResponseDto> {
     return this.shopping.renameList(householdId, listId, dto);
   }
 
@@ -70,7 +78,7 @@ export class ShoppingController {
     @Param('householdId') householdId: string,
     @Param('listId', ParseUUIDPipe) listId: string,
     @Body() dto: CreateListItemDto,
-  ) {
+  ): Promise<ShoppingListItemResponseDto> {
     return this.shopping.addItem(householdId, listId, dto);
   }
 
@@ -80,7 +88,7 @@ export class ShoppingController {
     @Param('listId', ParseUUIDPipe) listId: string,
     @Param('itemId', ParseUUIDPipe) itemId: string,
     @Body() dto: UpdateListItemDto,
-  ) {
+  ): Promise<ShoppingListItemResponseDto> {
     return this.shopping.updateItem(householdId, listId, itemId, dto);
   }
 
@@ -100,7 +108,7 @@ export class ShoppingController {
     @Param('householdId') householdId: string,
     @Param('listId', ParseUUIDPipe) listId: string,
     @CurrentUser() user: AuthUser,
-  ) {
+  ): Promise<TransferResultDto> {
     return this.shopping.transferCompleted(householdId, listId, user.id);
   }
 }

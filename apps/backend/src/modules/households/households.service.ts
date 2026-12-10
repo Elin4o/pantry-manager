@@ -39,6 +39,7 @@ export class HouseholdsService {
           role: HouseholdRole.OWNER,
         }),
       );
+      return household;
     });
   }
 }
