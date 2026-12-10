@@ -53,28 +53,47 @@ const register_dto_1 = require("./dto/register.dto");
 const login_dto_1 = require("./dto/login.dto");
 const jwtAuthGuard = __importStar(require("./guards/jwt-auth.guard"));
 const current_user_decorator_1 = require("./decorators/current-user.decorator");
-const refresh_token_dto_1 = require("./dto/refresh-token.dto");
 const throttler_1 = require("@nestjs/throttler");
 const swagger_1 = require("@nestjs/swagger");
+const config_1 = require("@nestjs/config");
+const refresh_cookie_1 = require("./refresh-cookie");
 let AuthController = class AuthController {
     authService;
-    constructor(authService) {
+    config;
+    constructor(authService, config) {
         this.authService = authService;
+        this.config = config;
+    }
+    cookieOptions() {
+        return (0, refresh_cookie_1.refreshCookieOptions)(Number(this.config.getOrThrow('REFRESH_TOKEN_DAYS')), this.config.get('REFRESH_COOKIE_PATH', '/auth'));
+    }
+    readCookie(req) {
+        return req.cookies[refresh_cookie_1.REFRESH_COOKIE];
     }
     async register(dto) {
         return this.authService.register(dto);
     }
-    login(dto) {
-        return this.authService.login(dto);
+    async login(dto, res) {
+        const { accessToken, refreshToken } = await this.authService.login(dto);
+        res.cookie(refresh_cookie_1.REFRESH_COOKIE, refreshToken, this.cookieOptions());
+        return { accessToken };
     }
     me(user) {
         return this.authService.me(user.id);
     }
-    refresh(dto) {
-        return this.authService.refresh(dto);
+    async refresh(req, res) {
+        const raw = this.readCookie(req);
+        if (!raw)
+            throw new common_1.UnauthorizedException();
+        const { accessToken, refreshToken } = await this.authService.refresh(raw);
+        res.cookie(refresh_cookie_1.REFRESH_COOKIE, refreshToken, this.cookieOptions());
+        return { accessToken };
     }
-    logout(dto) {
-        return this.authService.logout(dto);
+    async logout(req, res) {
+        const raw = this.readCookie(req);
+        if (raw)
+            await this.authService.logout(raw);
+        res.clearCookie(refresh_cookie_1.REFRESH_COOKIE, this.cookieOptions());
     }
 };
 exports.AuthController = AuthController;
@@ -91,10 +110,11 @@ __decorate([
     (0, common_1.Post)('login'),
     (0, common_1.HttpCode)(200),
     (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
-    openapi.ApiResponse({ status: 200, type: require("./dto/auth-response.dto").TokenResponseDto }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/auth-response.dto").AccessTokenResponseDto }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [login_dto_1.LoginDto]),
+    __metadata("design:paramtypes", [login_dto_1.LoginDto, Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "login", null);
 __decorate([
@@ -110,25 +130,26 @@ __decorate([
 __decorate([
     (0, common_1.Post)('refresh'),
     (0, common_1.HttpCode)(200),
-    (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
-    openapi.ApiResponse({ status: 200, type: require("./dto/auth-response.dto").TokenResponseDto }),
-    __param(0, (0, common_1.Body)()),
+    openapi.ApiResponse({ status: 200, type: require("./dto/auth-response.dto").AccessTokenResponseDto }),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [refresh_token_dto_1.RefreshTokenDto]),
+    __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "refresh", null);
 __decorate([
     (0, common_1.Post)('logout'),
     (0, common_1.HttpCode)(204),
-    (0, common_1.UseGuards)(throttler_1.ThrottlerGuard),
     openapi.ApiResponse({ status: 204 }),
-    __param(0, (0, common_1.Body)()),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [refresh_token_dto_1.RefreshTokenDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
 ], AuthController.prototype, "logout", null);
 exports.AuthController = AuthController = __decorate([
     (0, common_1.Controller)('auth'),
-    __metadata("design:paramtypes", [auth_service_1.AuthService])
+    __metadata("design:paramtypes", [auth_service_1.AuthService,
+        config_1.ConfigService])
 ], AuthController);
 //# sourceMappingURL=auth.controller.js.map

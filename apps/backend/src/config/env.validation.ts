@@ -51,6 +51,10 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   CORS_ORIGINS?: string;
+
+  @IsOptional()
+  @IsString()
+  REFRESH_COOKIE_PATH?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {

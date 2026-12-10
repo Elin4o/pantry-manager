@@ -23,6 +23,7 @@ class EnvironmentVariables {
     REFRESH_TOKEN_DAYS;
     PORT;
     CORS_ORIGINS;
+    REFRESH_COOKIE_PATH;
 }
 __decorate([
     (0, class_validator_1.IsString)(),
@@ -76,6 +77,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], EnvironmentVariables.prototype, "CORS_ORIGINS", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "REFRESH_COOKIE_PATH", void 0);
 function validateEnv(config) {
     const validated = (0, class_transformer_1.plainToInstance)(EnvironmentVariables, config, {
         enableImplicitConversion: true,

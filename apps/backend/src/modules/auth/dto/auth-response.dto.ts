@@ -8,3 +8,7 @@ export class UserResponseDto {
   email!: string;
   displayName!: string;
 }
+
+export class AccessTokenResponseDto {
+  accessToken!: string;
+}

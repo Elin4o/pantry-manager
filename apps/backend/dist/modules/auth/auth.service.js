@@ -41,6 +41,7 @@ var __importStar = (this && this.__importStar) || (function () {
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var AuthService_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const typeorm_1 = require("typeorm");
@@ -55,6 +56,7 @@ const config_1 = require("@nestjs/config");
 const crypto_1 = require("crypto");
 const refresh_token_entity_1 = require("./entities/refresh-token.entity");
 let AuthService = class AuthService {
+    static { AuthService_1 = this; }
     dataSource;
     jwtService;
     config;
@@ -63,6 +65,7 @@ let AuthService = class AuthService {
         this.jwtService = jwtService;
         this.config = config;
     }
+    static REFRESH_FORMAT = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[A-Za-z0-9_-]{43}$/;
     async register(dto) {
         const passwordHash = await argon2.hash(dto.password);
         try {
@@ -114,8 +117,11 @@ let AuthService = class AuthService {
         }
         return { id: user.id, email: user.email, displayName: user.displayName };
     }
-    async refresh(dto) {
-        const [id, secret] = dto.refreshToken.split('.');
+    async refresh(rawToken) {
+        const parsed = this.parseRefreshToken(rawToken);
+        if (!parsed)
+            throw new common_1.UnauthorizedException();
+        const [id, secret] = parsed;
         const tokenHash = this.hashToken(secret);
         const tokens = await this.dataSource.transaction(async (manager) => {
             const stored = await manager.findOneBy(refresh_token_entity_1.RefreshToken, { id, tokenHash });
@@ -130,8 +136,11 @@ let AuthService = class AuthService {
             throw new common_1.UnauthorizedException();
         return tokens;
     }
-    async logout(dto) {
-        const [id, secret] = dto.refreshToken.split('.');
+    async logout(rawToken) {
+        const parsed = this.parseRefreshToken(rawToken);
+        if (!parsed)
+            return;
+        const [id, secret] = parsed;
         await this.dataSource.manager.delete(refresh_token_entity_1.RefreshToken, {
             id,
             tokenHash: this.hashToken(secret),
@@ -153,9 +162,15 @@ let AuthService = class AuthService {
     hashToken(secret) {
         return (0, crypto_1.createHash)('sha256').update(secret).digest('hex');
     }
+    parseRefreshToken(raw) {
+        if (!AuthService_1.REFRESH_FORMAT.test(raw))
+            return null;
+        const [id, secret] = raw.split('.');
+        return [id, secret];
+    }
 };
 exports.AuthService = AuthService;
-exports.AuthService = AuthService = __decorate([
+exports.AuthService = AuthService = AuthService_1 = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [typeorm_1.DataSource,
         jwt_1.JwtService,

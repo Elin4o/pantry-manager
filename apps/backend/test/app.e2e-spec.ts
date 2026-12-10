@@ -8,7 +8,6 @@ interface TestUser {
   email: string;
   password: string;
   token: string;
-  refreshToken: string;
   householdId: string;
 }
 
@@ -42,7 +41,6 @@ describe('Pantry Manager (e2e)', () => {
       email,
       password,
       token,
-      refreshToken: login.body.refreshToken as string,
       householdId: households.body[0].id as string,
     };
   }
@@ -84,15 +82,20 @@ describe('Pantry Manager (e2e)', () => {
       await http().get('/auth/me').set(auth(alice)).expect(200);
     });
 
+    const cookieOf = (res: request.Response) =>
+      (res.headers['set-cookie'] as unknown as string[])
+        .map((c) => c.split(';')[0])
+        .join('; ');
+
     it('refresh token is used only once', async () => {
       const login = await http()
         .post('/auth/login')
         .send({ email: alice.email, password: alice.password })
         .expect(200);
-      const { refreshToken } = login.body as { refreshToken: string };
+      const cookie = cookieOf(login);
 
-      await http().post('/auth/refresh').send({ refreshToken }).expect(200);
-      await http().post('/auth/refresh').send({ refreshToken }).expect(401);
+      await http().post('/auth/refresh').set('Cookie', cookie).expect(200);
+      await http().post('/auth/refresh').set('Cookie', cookie).expect(401);
     });
 
     it('after logout refresh token does not work', async () => {
@@ -100,10 +103,10 @@ describe('Pantry Manager (e2e)', () => {
         .post('/auth/login')
         .send({ email: bob.email, password: bob.password })
         .expect(200);
-      const { refreshToken } = login.body as { refreshToken: string };
+      const cookie = cookieOf(login);
 
-      await http().post('/auth/logout').send({ refreshToken }).expect(204);
-      await http().post('/auth/refresh').send({ refreshToken }).expect(401);
+      await http().post('/auth/logout').set({ cookie }).expect(204);
+      await http().post('/auth/refresh').set({ cookie }).expect(401);
     });
   });
 

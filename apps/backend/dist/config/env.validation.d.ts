@@ -9,6 +9,7 @@ declare class EnvironmentVariables {
     REFRESH_TOKEN_DAYS: number;
     PORT?: number;
     CORS_ORIGINS?: string;
+    REFRESH_COOKIE_PATH?: string;
 }
 export declare function validateEnv(config: Record<string, unknown>): EnvironmentVariables;
 export {};

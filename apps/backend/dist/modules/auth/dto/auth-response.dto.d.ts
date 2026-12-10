@@ -7,3 +7,6 @@ export declare class UserResponseDto {
     email: string;
     displayName: string;
 }
+export declare class AccessTokenResponseDto {
+    accessToken: string;
+}

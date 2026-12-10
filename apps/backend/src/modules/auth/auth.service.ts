@@ -16,7 +16,6 @@ import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes } from 'crypto';
 import { EntityManager } from 'typeorm';
 import { RefreshToken } from './entities/refresh-token.entity';
-import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { TokenResponseDto, UserResponseDto } from './dto/auth-response.dto';
 
 @Injectable()
@@ -26,6 +25,9 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
   ) {}
+
+  private static readonly REFRESH_FORMAT =
+    /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[A-Za-z0-9_-]{43}$/;
 
   async register(dto: RegisterDto): Promise<UserResponseDto> {
     const passwordHash = await argon2.hash(dto.password);
@@ -95,8 +97,10 @@ export class AuthService {
     return { id: user.id, email: user.email, displayName: user.displayName };
   }
 
-  async refresh(dto: RefreshTokenDto): Promise<TokenResponseDto> {
-    const [id, secret] = dto.refreshToken.split('.');
+  async refresh(rawToken: string): Promise<TokenResponseDto> {
+    const parsed = this.parseRefreshToken(rawToken);
+    if (!parsed) throw new UnauthorizedException();
+    const [id, secret] = parsed;
     const tokenHash = this.hashToken(secret);
 
     const tokens = await this.dataSource.transaction(async (manager) => {
@@ -112,8 +116,10 @@ export class AuthService {
     return tokens;
   }
 
-  async logout(dto: RefreshTokenDto): Promise<void> {
-    const [id, secret] = dto.refreshToken.split('.');
+  async logout(rawToken: string): Promise<void> {
+    const parsed = this.parseRefreshToken(rawToken);
+    if (!parsed) return;
+    const [id, secret] = parsed;
     await this.dataSource.manager.delete(RefreshToken, {
       id,
       tokenHash: this.hashToken(secret),
@@ -143,5 +149,11 @@ export class AuthService {
 
   private hashToken(secret: string): string {
     return createHash('sha256').update(secret).digest('hex');
+  }
+
+  private parseRefreshToken(raw: string): [string, string] | null {
+    if (!AuthService.REFRESH_FORMAT.test(raw)) return null;
+    const [id, secret] = raw.split('.');
+    return [id, secret];
   }
 }
