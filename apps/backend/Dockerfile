@@ -1,16 +1,16 @@
-FROM node:24.23 AS build
+FROM node:24 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:24.23 AS prod-deps
+FROM node:24 AS prod-deps
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-FROM node:24.23
+FROM node:24
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json ./
