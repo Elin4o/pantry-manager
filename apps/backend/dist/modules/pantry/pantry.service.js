@@ -51,8 +51,13 @@ let PantryService = class PantryService {
                 days: expiringInDays,
             });
         }
+        if (status === item_status_enum_1.ItemStatus.ACTIVE) {
+            qb.orderBy('item.expirationDate', 'ASC', 'NULLS LAST');
+        }
+        else {
+            qb.orderBy('item.statusChangedAt', 'DESC', 'NULLS LAST');
+        }
         const [data, total] = await qb
-            .orderBy('item.expirationDate', 'ASC', 'NULLS LAST')
             .addOrderBy('item.id', 'ASC')
             .skip((page - 1) * limit)
             .take(limit)

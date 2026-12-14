@@ -7,8 +7,22 @@ import { useState } from "react";
 import { Button, buttonClasses } from "@/components/button";
 import { useHousehold } from "@/features/households/household-provider";
 import { PantryRow } from "@/features/pantry/pantry-row";
-import { usePantryItems } from "@/features/pantry/queries";
+import {
+  useChangeItemStatus,
+  usePantryItems,
+  type PantryFilters,
+} from "@/features/pantry/queries";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
+
+type View = "stock" | "expiring" | "consumed" | "discarded";
+
+const VIEWS: View[] = ["stock", "expiring", "consumed", "discarded"];
+const VIEW_FILTERS: Record<View, PantryFilters> = {
+  stock: {},
+  expiring: { expiringInDays: 7 },
+  consumed: { status: "consumed" },
+  discarded: { status: "discarded" },
+};
 
 function Chip({
   active,
@@ -56,14 +70,15 @@ export default function PantryPage() {
   const common = useTranslations("Common");
   const { current } = useHousehold();
   const [search, setSearch] = useState("");
-  const [expiringOnly, setExpiringOnly] = useState(false);
+  const [view, setView] = useState<View>("stock");
   const debouncedSearch = useDebouncedValue(search.trim(), 300);
 
   const { data, isPending, isError, refetch } = usePantryItems(current.id, {
+    ...VIEW_FILTERS[view],
     search: debouncedSearch || undefined,
-    expiringInDays: expiringOnly ? 7 : undefined,
   });
-  const hasFilters = debouncedSearch !== "" || expiringOnly;
+  const changeStatus = useChangeItemStatus(current.id);
+  const isHistory = view === "consumed" || view === "discarded";
 
   return (
     <>
@@ -75,22 +90,36 @@ export default function PantryPage() {
         </Link>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      <div className="mt-6 flex flex-col gap-3">
         <input
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchPlaceholder")}
-          className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-xs sm:flex-none"
+          className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-xs"
         />
-        <Chip active={!expiringOnly} onClick={() => setExpiringOnly(false)}>
-          {t("filterAll")}
-        </Chip>
-        <Chip active={expiringOnly} onClick={() => setExpiringOnly(true)}>
-          {t("filterExpiring")}
-        </Chip>
+        <div className="flex flex-wrap gap-2">
+          {VIEWS.map((option) => (
+            <Chip
+              key={option}
+              active={view === option}
+              onClick={() => setView(option)}
+            >
+              {t(`view.${option}`)}
+            </Chip>
+          ))}
+        </div>
       </div>
+
+      {changeStatus.isError && (
+        <p
+          role="alert"
+          className="mt-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger"
+        >
+          {t("actionError")}
+        </p>
+      )}
 
       <div className="mt-4">
         {isPending ? (
@@ -103,8 +132,10 @@ export default function PantryPage() {
             </Button>
           </div>
         ) : data.data.length === 0 ? (
-          hasFilters ? (
+          debouncedSearch || view === "expiring" ? (
             <p className="py-12 text-center text-muted">{t("noResults")}</p>
+          ) : isHistory ? (
+            <p className="py-12 text-center text-muted">{t("emptyHistory")}</p>
           ) : (
             <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface px-6 py-14 text-center">
               <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -119,7 +150,17 @@ export default function PantryPage() {
         ) : (
           <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
             {data.data.map((item) => (
-              <PantryRow key={item.id} item={item} />
+              <PantryRow
+                key={item.id}
+                item={item}
+                pending={
+                  changeStatus.isPending &&
+                  changeStatus.variables?.id === item.id
+                }
+                onChangeStatus={(status) =>
+                  changeStatus.mutate({ id: item.id, status })
+                }
+              />
             ))}
           </ul>
         )}

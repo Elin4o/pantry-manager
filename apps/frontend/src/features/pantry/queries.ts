@@ -5,6 +5,29 @@ import type { components } from "@/api/schema";
 export interface PantryFilters {
   search?: string;
   expiringInDays?: number;
+  status?: "active" | "consumed" | "discarded";
+}
+
+type ItemStatus = components["schemas"]["ChangeStatusDto"]["status"];
+
+export function useChangeItemStatus(householdId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: ItemStatus }) => {
+      const { data, response } = await api.PATCH(
+        "/households/{householdId}/pantry-items/{id}/status",
+        {
+          params: { path: { householdId, id } },
+          body: { status },
+        },
+      );
+      if (!data)
+        throw new Error(`Failed to change status (${response.status})`);
+      return data;
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["pantry", householdId] }),
+  });
 }
 
 export function usePantryItems(

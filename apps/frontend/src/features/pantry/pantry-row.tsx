@@ -1,15 +1,25 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { Check, Trash2, Undo2 } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import type { components } from "@/api/schema";
+import { IconButton } from "@/components/icon-button";
 import { ExpiryBadge } from "./expiry-badge";
 
 type Item = components["schemas"]["PantryItemResponseDto"];
+type Status = Item["status"];
 
-export function PantryRow({ item }: { item: Item }) {
+interface PantryRowProps {
+  item: Item;
+  pending: boolean;
+  onChangeStatus: (status: Status) => void;
+}
+
+export function PantryRow({ item, pending, onChangeStatus }: PantryRowProps) {
   const t = useTranslations("Pantry");
   const units = useTranslations("Units");
   const locations = useTranslations("Locations");
+  const format = useFormatter();
 
   const amount =
     item.unit === "piece" &&
@@ -22,15 +32,57 @@ export function PantryRow({ item }: { item: Item }) {
         })
       : t("quantity", { quantity: item.quantity, unit: units(item.unit) });
 
+  const changedOn = item.statusChangedAt
+    ? format.dateTime(new Date(item.statusChangedAt), { dateStyle: "medium" })
+    : null;
+
   return (
-    <li className="flex items-center justify-between gap-3 px-4 py-3">
+    <li className="flex items-center justify-between gap-2 px-4 py-3">
       <div className="min-w-0">
         <p className="truncate font-medium">{item.name}</p>
         <p className="text-sm text-muted">
           {amount} · {locations(item.location)}
         </p>
       </div>
-      <ExpiryBadge expirationDate={item.expirationDate} />
+      <div className="flex shrink-0 items-center gap-1">
+        {item.status === "active" ? (
+          <ExpiryBadge expirationDate={item.expirationDate} />
+        ) : (
+          changedOn && (
+            <span className="text-xs text-muted">
+              {t(item.status === "consumed" ? "consumedOn" : "discardedOn", {
+                date: changedOn,
+              })}
+            </span>
+          )
+        )}
+        {item.status === "active" ? (
+          <>
+            <IconButton
+              label={t("markUsed")}
+              disabled={pending}
+              onClick={() => onChangeStatus("consumed")}
+            >
+              <Check className="size-4" aria-hidden />
+            </IconButton>
+            <IconButton
+              label={t("discard")}
+              disabled={pending}
+              onClick={() => onChangeStatus("discarded")}
+            >
+              <Trash2 className="size-4" aria-hidden />
+            </IconButton>
+          </>
+        ) : (
+          <IconButton
+            label={t("restore")}
+            disabled={pending}
+            onClick={() => onChangeStatus("active")}
+          >
+            <Undo2 className="size-4" aria-hidden />
+          </IconButton>
+        )}
+      </div>
     </li>
   );
 }
