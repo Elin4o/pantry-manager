@@ -11,6 +11,7 @@ import { Logo } from "@/components/logo";
 import { useAuth } from "@/features/auth/auth-provider";
 import { HouseholdProvider } from "@/features/households/household-provider";
 import { HouseholdSwitcher } from "@/features/households/household-switcher";
+import { BottomNav, TopNav } from "@/components/app-nav";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Auth");
@@ -30,6 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 px-4">
             <div className="flex min-w-0 items-center gap-4">
               <Logo />
+              <TopNav />
               <HouseholdSwitcher />
             </div>
             <div className="flex items-center gap-2">
@@ -48,6 +50,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
           {children}
         </main>
+        <BottomNav />
       </div>
     </HouseholdProvider>
   );

@@ -106,5 +106,37 @@
     "canned": "Canned",
     "drinks": "Drinks",
     "other": "Other"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "pantry": "Pantry",
+    "shopping": "Shopping"
+  },
+  "Shopping": {
+    "title": "Shopping lists",
+    "newListPlaceholder": "New list name",
+    "createList": "Create list",
+    "emptyTitle": "No shopping lists yet",
+    "emptyDescription": "Create a list and tick items off as you shop.",
+    "back": "Back to lists",
+    "notFound": "This list doesn't exist.",
+    "deleteList": "Delete list",
+    "confirmDelete": "Delete this list and all its items?",
+    "emptyItems": "This list is empty. Add your first item above.",
+    "addItem": "Add",
+    "itemName": "Item name",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "markBought": "Mark {name} as bought",
+    "removeItem": "Remove {name}",
+    "quantityLabel": "{quantity, number} {unit}",
+    "moveToPantry": "{count, plural, =0 {Move bought items to pantry} one {Move # bought item to pantry} other {Move # bought items to pantry}}",
+    "transferred": "{count, plural, one {# item moved to your pantry.} other {# items moved to your pantry.}} <link>View pantry</link>",
+    "error": "Something went wrong. Try again.",
+    "validation": {
+      "nameRequired": "Enter a name",
+      "nameMax": "At most 120 characters",
+      "quantity": "Enter a positive number with up to 3 decimals"
+    }
   }
 }
