@@ -10,6 +10,8 @@ declare class EnvironmentVariables {
     PORT?: number;
     CORS_ORIGINS?: string;
     REFRESH_COOKIE_PATH?: string;
+    TRUST_PROXY_HOPS?: number;
+    COOKIE_SECURE?: string;
 }
 export declare function validateEnv(config: Record<string, unknown>): EnvironmentVariables;
 export {};

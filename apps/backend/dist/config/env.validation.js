@@ -24,6 +24,8 @@ class EnvironmentVariables {
     PORT;
     CORS_ORIGINS;
     REFRESH_COOKIE_PATH;
+    TRUST_PROXY_HOPS;
+    COOKIE_SECURE;
 }
 __decorate([
     (0, class_validator_1.IsString)(),
@@ -82,6 +84,18 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], EnvironmentVariables.prototype, "REFRESH_COOKIE_PATH", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(0),
+    (0, class_validator_1.Max)(5),
+    __metadata("design:type", Number)
+], EnvironmentVariables.prototype, "TRUST_PROXY_HOPS", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "COOKIE_SECURE", void 0);
 function validateEnv(config) {
     const validated = (0, class_transformer_1.plainToInstance)(EnvironmentVariables, config, {
         enableImplicitConversion: true,

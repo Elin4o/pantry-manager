@@ -12,6 +12,9 @@ const app_setup_1 = require("./app.setup");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     const config = app.get(config_1.ConfigService);
+    const proxyHops = Number(config.get('TRUST_PROXY_HOPS') ?? 0);
+    if (proxyHops > 0)
+        app.set('trust proxy', proxyHops);
     app.use((0, helmet_1.default)());
     app.enableCors({
         origin: config

@@ -29,10 +29,12 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN_SECONDS: 900
       REFRESH_TOKEN_DAYS: 30
+      REFRESH_COOKIE_PATH: /api/auth
+      COOKIE_SECURE: "false"
+      TRUST_PROXY_HOPS: 1
       PORT: 3001
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
-    ports:
-      - "3001:3001"
+    expose:
+      - "3001"
     command: sh -c "npm run migration:run:prod && node dist/main.js"
     healthcheck:
       test:
@@ -46,6 +48,17 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+
+  web:
+    build:
+      context: ./apps/frontend
+      args:
+        API_URL: http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
 
 volumes:
   pgdata:

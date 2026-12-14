@@ -55,6 +55,16 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   REFRESH_COOKIE_PATH?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(5)
+  TRUST_PROXY_HOPS?: number;
+
+  @IsOptional()
+  @IsString()
+  COOKIE_SECURE?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
