@@ -10,6 +10,7 @@ import {
 } from "react";
 import { api } from "@/api/client";
 import { tokens } from "@/api/tokens";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface User {
   id: string;
@@ -43,6 +44,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<Status>("loading");
+
+  const queryClient = useQueryClient();
 
   const applyUser = useCallback((next: User | null) => {
     setUser(next);
@@ -105,9 +108,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(async () => {
     await api.POST("/auth/logout");
     tokens.clear();
+    queryClient.clear();
     setUser(null);
     setStatus("anonymous");
-  }, []);
+  }, [queryClient]);
 
   const value = useMemo(
     () => ({ user, status, login, register, logout }),
