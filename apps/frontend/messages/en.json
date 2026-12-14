@@ -1,6 +1,10 @@
 {
   "Brand": { "tagline": "Know what's in your kitchen. Waste less." },
-  "Common": { "loading": "Loading" },
+  "Common": {
+    "loading": "Loading",
+    "loadError": "Couldn't load your data. Try again.",
+    "retry": "Try again"
+  },
   "Language": { "label": "Language" },
   "Auth": {
     "signOut": "Sign out",
@@ -41,10 +45,55 @@
       "haveAccount": "Already have an account? <link>Sign in</link>"
     }
   },
+  "Households": { "switch": "Household" },
   "Pantry": {
-    "greeting": "Hello, {name}",
-    "subtitle": "Here's what's in your kitchen.",
+    "title": "Pantry",
+    "add": "Add item",
+    "searchPlaceholder": "Search items",
+    "filterAll": "All",
+    "filterExpiring": "Expiring soon",
+    "noResults": "No items match your filters.",
     "emptyTitle": "Your pantry is empty",
-    "emptyDescription": "Items you add will show up here, with quantities and expiry dates."
+    "emptyDescription": "Items you add will show up here, with quantities and expiry dates.",
+    "quantity": "{quantity, number} {unit}",
+    "packaged": "{quantity, number} × {size, number} {unit}",
+    "form": {
+      "title": "Add item",
+      "back": "Back",
+      "name": "Name",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "location": "Location",
+      "category": "Category",
+      "expirationDate": "Expiry date (optional)",
+      "submit": "Add item",
+      "submitting": "Adding...",
+      "cancel": "Cancel",
+      "error": "Couldn't add the item. Try again.",
+      "validation": {
+        "nameRequired": "Enter a name",
+        "nameMax": "At most 120 characters",
+        "quantity": "Enter a positive number with up to 3 decimals"
+      }
+    }
+  },
+  "Expiry": {
+    "none": "No expiry date",
+    "expired": "{days, plural, one {Expired # day ago} other {Expired # days ago}}",
+    "today": "Expires today",
+    "inDays": "{days, plural, one {In # day} other {In # days}}",
+    "until": "Until {date}"
+  },
+  "Units": { "piece": "pcs", "g": "g", "kg": "kg", "ml": "ml", "l": "l" },
+  "Locations": { "pantry": "Pantry", "fridge": "Fridge", "freezer": "Freezer" },
+  "Categories": {
+    "dairy": "Dairy",
+    "meat": "Meat",
+    "produce": "Produce",
+    "bakery": "Bakery",
+    "dry": "Dry goods",
+    "canned": "Canned",
+    "drinks": "Drinks",
+    "other": "Other"
   }
 }

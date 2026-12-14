@@ -28,6 +28,13 @@ async function doRefresh(): Promise<boolean> {
   }
 }
 
+const NO_RETRY_PATHS = new Set([
+  "/api/auth/login",
+  "/api/auth/register",
+  "/api/auth/refresh",
+  "/api/auth/logout",
+]);
+
 async function authFetch(request: Request): Promise<Response> {
   const retry = request.clone();
 
@@ -35,8 +42,8 @@ async function authFetch(request: Request): Promise<Response> {
   if (access) request.headers.set("Authorization", `Bearer ${access}`);
 
   const response = await fetch(request);
-  const isAuthRoute = new URL(request.url).pathname.startsWith("/api/auth/");
-  if (response.status !== 401 || isAuthRoute) return response;
+  const { pathname } = new URL(request.url);
+  if (response.status !== 401 || NO_RETRY_PATHS.has(pathname)) return response;
 
   if (!(await refreshSession())) return response;
 

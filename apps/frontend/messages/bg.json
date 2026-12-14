@@ -1,6 +1,10 @@
 {
   "Brand": { "tagline": "Знай какво има в кухнята ти. Хвърляй по-малко." },
-  "Common": { "loading": "Зареждане" },
+  "Common": {
+    "loading": "Зареждане",
+    "loadError": "Данните не можаха да се заредят. Опитай пак.",
+    "retry": "Опитай пак"
+  },
   "Language": { "label": "Език" },
   "Auth": {
     "signOut": "Изход",
@@ -41,10 +45,59 @@
       "haveAccount": "Вече имаш акаунт? <link>Вход</link>"
     }
   },
+  "Households": { "switch": "Домакинство" },
   "Pantry": {
-    "greeting": "Здравей, {name}",
-    "subtitle": "Ето какво има в кухнята ти.",
+    "title": "Килер",
+    "add": "Добави продукт",
+    "searchPlaceholder": "Търси продукти",
+    "filterAll": "Всички",
+    "filterExpiring": "Изтичащи скоро",
+    "noResults": "Няма продукти по тези филтри.",
     "emptyTitle": "Килерът ти е празен",
-    "emptyDescription": "Продуктите, които добавиш, ще се появят тук с количества и срокове на годност."
+    "emptyDescription": "Продуктите, които добавиш, ще се появят тук с количества и срокове на годност.",
+    "quantity": "{quantity, number} {unit}",
+    "packaged": "{quantity, number} × {size, number} {unit}",
+    "form": {
+      "title": "Добави продукт",
+      "back": "Назад",
+      "name": "Име",
+      "quantity": "Количество",
+      "unit": "Мерна единица",
+      "location": "Място",
+      "category": "Категория",
+      "expirationDate": "Срок на годност (по желание)",
+      "submit": "Добави продукт",
+      "submitting": "Добавяне...",
+      "cancel": "Отказ",
+      "error": "Продуктът не можа да се добави. Опитай пак.",
+      "validation": {
+        "nameRequired": "Въведи име",
+        "nameMax": "Най-много 120 символа",
+        "quantity": "Въведи положително число с до 3 знака след десетичната запетая"
+      }
+    }
+  },
+  "Expiry": {
+    "none": "Без срок",
+    "expired": "{days, plural, one {Срокът изтече преди # ден} other {Срокът изтече преди # дни}}",
+    "today": "Изтича днес",
+    "inDays": "{days, plural, one {След # ден} other {След # дни}}",
+    "until": "До {date}"
+  },
+  "Units": { "piece": "бр.", "g": "г", "kg": "кг", "ml": "мл", "l": "л" },
+  "Locations": {
+    "pantry": "Килер",
+    "fridge": "Хладилник",
+    "freezer": "Фризер"
+  },
+  "Categories": {
+    "dairy": "Млечни",
+    "meat": "Месо",
+    "produce": "Плодове и зеленчуци",
+    "bakery": "Хлебни",
+    "dry": "Сухи храни",
+    "canned": "Консерви",
+    "drinks": "Напитки",
+    "other": "Друго"
   }
 }

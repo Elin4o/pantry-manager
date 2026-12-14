@@ -1,13 +1,16 @@
 "use client";
 
 import { LogOut } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/button";
 import { FullPageSpinner } from "@/components/full-page-spinner";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/features/auth/auth-provider";
-import { useTranslations } from "next-intl";
+import { HouseholdProvider } from "@/features/households/household-provider";
+import { HouseholdSwitcher } from "@/features/households/household-switcher";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Auth");
@@ -21,24 +24,31 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   if (status !== "authenticated" || !user) return <FullPageSpinner />;
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
-          <Logo />
-          <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-muted sm:inline">
-              {user.displayName}
-            </span>
-            <Button variant="secondary" onClick={() => void logout()}>
-              <LogOut className="size-4" aria-hidden />
-              {t("signOut")}
-            </Button>
+    <HouseholdProvider>
+      <div className="flex min-h-screen flex-col">
+        <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
+          <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 px-4">
+            <div className="flex min-w-0 items-center gap-4">
+              <Logo />
+              <HouseholdSwitcher />
+            </div>
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher />
+              <Button
+                variant="secondary"
+                onClick={() => void logout()}
+                aria-label={t("signOut")}
+              >
+                <LogOut className="size-4" aria-hidden />
+                <span className="hidden sm:inline">{t("signOut")}</span>
+              </Button>
+            </div>
           </div>
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        {children}
-      </main>
-    </div>
+        </header>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+          {children}
+        </main>
+      </div>
+    </HouseholdProvider>
   );
 }
