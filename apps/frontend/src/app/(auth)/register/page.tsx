@@ -1,38 +1,43 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/button";
 import { TextField } from "@/components/text-field";
-import { AUTH_ERROR_MESSAGES } from "@/features/auth/auth-errors";
 import { useAuth, type AuthError } from "@/features/auth/auth-provider";
 
-const schema = z
-  .object({
-    displayName: z
-      .string()
-      .trim()
-      .min(2, "At least 2 characters")
-      .max(80, "At most 80 characters"),
-    email: z.string().trim().email("Invalid email"),
-    password: z
-      .string()
-      .min(8, "At least 8 characters")
-      .max(128, "At most 128 characters"),
-    confirmPassword: z.string(),
-  })
-  .refine((v) => v.password === v.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
-type Values = z.infer<typeof schema>;
+type Translate = (key: string) => string;
+
+const createSchema = (t: Translate) =>
+  z
+    .object({
+      displayName: z
+        .string()
+        .trim()
+        .min(2, t("validation.nameMin"))
+        .max(80, t("validation.nameMax")),
+      email: z.string().trim().email(t("validation.email")),
+      password: z
+        .string()
+        .min(8, t("validation.passwordMin"))
+        .max(128, t("validation.passwordMax")),
+      confirmPassword: z.string(),
+    })
+    .refine((v) => v.password === v.confirmPassword, {
+      message: t("validation.passwordsMismatch"),
+      path: ["confirmPassword"],
+    });
+type Values = z.infer<ReturnType<typeof createSchema>>;
 
 export default function RegisterPage() {
+  const t = useTranslations("Auth");
   const { register: signUp } = useAuth();
   const [formError, setFormError] = useState<AuthError | null>(null);
+  const schema = useMemo(() => createSchema(t), [t]);
   const {
     register,
     handleSubmit,
@@ -51,33 +56,31 @@ export default function RegisterPage() {
 
   return (
     <>
-      <h1 className="text-xl font-semibold">Create account</h1>
-      <p className="mt-1 text-sm text-muted">
-        Start tracking what&apos;s in your kitchen.
-      </p>
+      <h1 className="text-xl font-semibold">{t("register.title")}</h1>
+      <p className="mt-1 text-sm text-muted">{t("register.subtitle")}</p>
       <form onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-4">
         <TextField
-          label="Name"
+          label={t("register.name")}
           autoComplete="name"
           error={errors.displayName?.message}
           {...register("displayName")}
         />
         <TextField
-          label="Email"
+          label={t("register.email")}
           type="email"
           autoComplete="email"
           error={errors.email?.message}
           {...register("email")}
         />
         <TextField
-          label="Password"
+          label={t("register.password")}
           type="password"
           autoComplete="new-password"
           error={errors.password?.message}
           {...register("password")}
         />
         <TextField
-          label="Confirm password"
+          label={t("register.confirmPassword")}
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
@@ -88,21 +91,24 @@ export default function RegisterPage() {
             role="alert"
             className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger"
           >
-            {AUTH_ERROR_MESSAGES[formError]}
+            {t(`errors.${formError}`)}
           </p>
         )}
         <Button disabled={isSubmitting}>
-          {isSubmitting ? "Creating account..." : "Create account"}
+          {isSubmitting ? t("register.submitting") : t("register.submit")}
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-muted">
-        Already have an account?{" "}
-        <Link
-          href="/login"
-          className="font-medium text-primary hover:underline"
-        >
-          Sign in
-        </Link>
+        {t.rich("register.haveAccount", {
+          link: (chunks) => (
+            <Link
+              href="/login"
+              className="font-medium text-primary hover:underline"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
       </p>
     </>
   );

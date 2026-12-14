@@ -7,8 +7,10 @@ import { Button } from "@/components/button";
 import { FullPageSpinner } from "@/components/full-page-spinner";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/features/auth/auth-provider";
+import { useTranslations } from "next-intl";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("Auth");
   const { user, status, logout } = useAuth();
   const router = useRouter();
 
@@ -29,7 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </span>
             <Button variant="secondary" onClick={() => void logout()}>
               <LogOut className="size-4" aria-hidden />
-              Sign out
+              {t("signOut")}
             </Button>
           </div>
         </div>

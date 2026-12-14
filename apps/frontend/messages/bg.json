@@ -1,0 +1,50 @@
+{
+  "Brand": { "tagline": "Знай какво има в кухнята ти. Хвърляй по-малко." },
+  "Common": { "loading": "Зареждане" },
+  "Language": { "label": "Език" },
+  "Auth": {
+    "signOut": "Изход",
+    "errors": {
+      "invalid_credentials": "Грешен имейл или парола",
+      "email_taken": "Този имейл вече е регистриран",
+      "invalid_data": "Невалидни данни",
+      "too_many_requests": "Твърде много опити. Опитай след минута.",
+      "unknown": "Нещо се обърка. Опитай пак."
+    },
+    "validation": {
+      "email": "Невалиден имейл",
+      "passwordRequired": "Въведи парола",
+      "nameMin": "Поне 2 символа",
+      "nameMax": "Най-много 80 символа",
+      "passwordMin": "Поне 8 символа",
+      "passwordMax": "Най-много 128 символа",
+      "passwordsMismatch": "Паролите не съвпадат"
+    },
+    "login": {
+      "title": "Вход",
+      "subtitle": "Добре дошъл отново в кухнята си.",
+      "email": "Имейл",
+      "password": "Парола",
+      "submit": "Влез",
+      "submitting": "Влизане...",
+      "noAccount": "Нямаш акаунт? <link>Регистрация</link>"
+    },
+    "register": {
+      "title": "Създай акаунт",
+      "subtitle": "Започни да следиш какво има в кухнята ти.",
+      "name": "Име",
+      "email": "Имейл",
+      "password": "Парола",
+      "confirmPassword": "Повтори паролата",
+      "submit": "Създай акаунт",
+      "submitting": "Създаване на акаунт...",
+      "haveAccount": "Вече имаш акаунт? <link>Вход</link>"
+    }
+  },
+  "Pantry": {
+    "greeting": "Здравей, {name}",
+    "subtitle": "Ето какво има в кухнята ти.",
+    "emptyTitle": "Килерът ти е празен",
+    "emptyDescription": "Продуктите, които добавиш, ще се появят тук с количества и срокове на годност."
+  }
+}

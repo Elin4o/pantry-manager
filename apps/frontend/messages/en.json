@@ -1,0 +1,50 @@
+{
+  "Brand": { "tagline": "Know what's in your kitchen. Waste less." },
+  "Common": { "loading": "Loading" },
+  "Language": { "label": "Language" },
+  "Auth": {
+    "signOut": "Sign out",
+    "errors": {
+      "invalid_credentials": "Incorrect email or password",
+      "email_taken": "This email is already registered",
+      "invalid_data": "Invalid data",
+      "too_many_requests": "Too many attempts. Try again in a minute.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "validation": {
+      "email": "Invalid email",
+      "passwordRequired": "Enter your password",
+      "nameMin": "At least 2 characters",
+      "nameMax": "At most 80 characters",
+      "passwordMin": "At least 8 characters",
+      "passwordMax": "At most 128 characters",
+      "passwordsMismatch": "Passwords do not match"
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back to your kitchen.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account? <link>Sign up</link>"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Start tracking what's in your kitchen.",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "haveAccount": "Already have an account? <link>Sign in</link>"
+    }
+  },
+  "Pantry": {
+    "greeting": "Hello, {name}",
+    "subtitle": "Here's what's in your kitchen.",
+    "emptyTitle": "Your pantry is empty",
+    "emptyDescription": "Items you add will show up here, with quantities and expiry dates."
+  }
+}
