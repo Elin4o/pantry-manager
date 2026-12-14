@@ -10,3 +10,4 @@ export const CATEGORIES = [
   "drinks",
   "other",
 ] as const;
+export const PACKAGE_UNITS = ["g", "kg", "ml", "l"] as const;
