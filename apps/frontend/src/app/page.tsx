@@ -1,24 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useAuth } from "@/features/auth/auth-provider";
 
 export default function Home() {
-  const [status, setStatus] = useState("проверка...");
+  const { user, status, logout } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
-    fetch(`${API_URL}/health`)
-      .then((res) => res.json())
-      .then((data: { status: string; database: string }) =>
-        setStatus(`API: ${data.status}, база: ${data.database}`),
-      )
-      .catch(() => setStatus("API не отговаря"));
-  }, []);
+    if (status === "anonymous") router.replace("/login");
+  }, [status, router]);
+
+  if (status !== "authenticated" || !user) {
+    return <p className="p-8">Loading...</p>;
+  }
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold">Pantry Manager: {status}</h1>
+      <h1 className="text-2xl font-bold">Hello, {user.displayName}</h1>
+      <button
+        onClick={() => void logout()}
+        className="mt-4 rounded border px-3 py-1"
+      >
+        Изход
+      </button>
     </main>
   );
 }

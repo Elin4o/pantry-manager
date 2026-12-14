@@ -296,12 +296,8 @@ export interface components {
             email: string;
             password: string;
         };
-        TokenResponseDto: {
+        AccessTokenResponseDto: {
             accessToken: string;
-            refreshToken: string;
-        };
-        RefreshTokenDto: {
-            refreshToken: string;
         };
         HouseholdSummaryDto: {
             id: string;
@@ -501,7 +497,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenResponseDto"];
+                    "application/json": components["schemas"]["AccessTokenResponseDto"];
                 };
             };
         };
@@ -532,18 +528,14 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RefreshTokenDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenResponseDto"];
+                    "application/json": components["schemas"]["AccessTokenResponseDto"];
                 };
             };
         };
@@ -555,11 +547,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RefreshTokenDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
             204: {
                 headers: {
