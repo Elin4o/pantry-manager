@@ -42,4 +42,20 @@ export class HouseholdsService {
       return household;
     });
   }
+
+  async rename(id: string, name: string): Promise<Household> {
+    const household = await this.dataSource.manager.findOneByOrFail(Household, {
+      id,
+    });
+    household.name = name;
+    return this.dataSource.manager.save(household);
+  }
+
+  async delete(id: string, name: string): Promise<void> {
+    const household = await this.dataSource.manager.findOneByOrFail(Household, {
+      id,
+      name,
+    });
+    await this.dataSource.manager.remove(household);
+  }
 }

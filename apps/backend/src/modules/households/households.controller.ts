@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import * as jwtAuthGuard from '../auth/guards/jwt-auth.guard';
 import { HouseholdsService } from './households.service';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -8,6 +18,7 @@ import { HouseholdMemberGuard } from './guards/household-member.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { HouseholdSummaryDto } from './dto/household-summary.dto';
 import { HouseholdResponseDto } from './dto/household-response.dto';
+import { HouseholdOwnerGuard } from './guards/household-owner.guard';
 
 @Controller('households')
 @ApiBearerAuth()
@@ -34,5 +45,24 @@ export class HouseholdsController {
     @Param('householdId') householdId: string,
   ): Promise<HouseholdResponseDto> {
     return this.householdsService.findOne(householdId);
+  }
+
+  @Patch(':householdId')
+  @UseGuards(HouseholdOwnerGuard)
+  rename(
+    @Param('householdId') householdId: string,
+    @Body() dto: CreateHouseholdDto,
+  ): Promise<HouseholdResponseDto> {
+    return this.householdsService.rename(householdId, dto.name);
+  }
+
+  @Delete(':householdId')
+  @UseGuards(HouseholdOwnerGuard)
+  @HttpCode(204)
+  delete(
+    @Param('householdId') householdId: string,
+    @Body() dto: CreateHouseholdDto,
+  ) {
+    return this.householdsService.delete(householdId, dto.name);
   }
 }

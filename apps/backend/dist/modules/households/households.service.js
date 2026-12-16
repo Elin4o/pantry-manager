@@ -46,6 +46,20 @@ let HouseholdsService = class HouseholdsService {
             return household;
         });
     }
+    async rename(id, name) {
+        const household = await this.dataSource.manager.findOneByOrFail(household_entity_1.Household, {
+            id,
+        });
+        household.name = name;
+        return this.dataSource.manager.save(household);
+    }
+    async delete(id, name) {
+        const household = await this.dataSource.manager.findOneByOrFail(household_entity_1.Household, {
+            id,
+            name,
+        });
+        await this.dataSource.manager.remove(household);
+    }
 };
 exports.HouseholdsService = HouseholdsService;
 exports.HouseholdsService = HouseholdsService = __decorate([

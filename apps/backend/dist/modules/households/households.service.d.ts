@@ -8,4 +8,6 @@ export declare class HouseholdsService {
     findMine(userId: string): Promise<HouseholdSummaryDto[]>;
     findOne(id: string): Promise<Household>;
     create(userId: string, dto: CreateHouseholdDto): Promise<Household>;
+    rename(id: string, name: string): Promise<Household>;
+    delete(id: string, name: string): Promise<void>;
 }

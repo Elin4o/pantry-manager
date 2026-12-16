@@ -45,7 +45,12 @@
       "haveAccount": "Already have an account? <link>Sign in</link>"
     }
   },
-  "Households": { "switch": "Household" },
+  "Households": {
+    "switch": "Switch household",
+    "yourHouseholds": "Your households",
+    "settings": "Household settings",
+    "new": "New household"
+  },
   "Pantry": {
     "title": "Pantry",
     "add": "Add item",
@@ -155,6 +160,21 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "signOutConfirm": "Sign out of Larder?",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "household": "Household settings"
+  },
+  "Household": {
+    "title": "Household settings",
+    "settingsFor": "Settings for “{name}”",
+    "nameLabel": "Household name",
+    "save": "Save",
+    "saved": "Saved",
+    "ownerOnly": "Only the owner can rename this household.",
+    "newTitle": "New household",
+    "newDescription": "A separate pantry and shopping lists, for example for a holiday home.",
+    "create": "Create household",
+    "cancel": "Cancel",
+    "back": "Back",
+    "error": "Something went wrong. Try again."
   }
 }

@@ -9,4 +9,6 @@ export declare class HouseholdsController {
     findMine(user: AuthUser): Promise<HouseholdSummaryDto[]>;
     create(user: AuthUser, dto: CreateHouseholdDto): Promise<HouseholdResponseDto>;
     findOne(householdId: string): Promise<HouseholdResponseDto>;
+    rename(householdId: string, dto: CreateHouseholdDto): Promise<HouseholdResponseDto>;
+    delete(householdId: string, dto: CreateHouseholdDto): Promise<void>;
 }

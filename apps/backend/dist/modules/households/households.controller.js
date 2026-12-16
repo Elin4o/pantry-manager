@@ -54,6 +54,7 @@ const current_user_decorator_1 = require("../auth/decorators/current-user.decora
 const create_household_dto_1 = require("./dto/create-household.dto");
 const household_member_guard_1 = require("./guards/household-member.guard");
 const swagger_1 = require("@nestjs/swagger");
+const household_owner_guard_1 = require("./guards/household-owner.guard");
 let HouseholdsController = class HouseholdsController {
     householdsService;
     constructor(householdsService) {
@@ -67,6 +68,12 @@ let HouseholdsController = class HouseholdsController {
     }
     findOne(householdId) {
         return this.householdsService.findOne(householdId);
+    }
+    rename(householdId, dto) {
+        return this.householdsService.rename(householdId, dto.name);
+    }
+    delete(householdId, dto) {
+        return this.householdsService.delete(householdId, dto.name);
     }
 };
 exports.HouseholdsController = HouseholdsController;
@@ -96,6 +103,27 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], HouseholdsController.prototype, "findOne", null);
+__decorate([
+    (0, common_1.Patch)(':householdId'),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 200, type: require("./dto/household-response.dto").HouseholdResponseDto }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, create_household_dto_1.CreateHouseholdDto]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "rename", null);
+__decorate([
+    (0, common_1.Delete)(':householdId'),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    (0, common_1.HttpCode)(204),
+    openapi.ApiResponse({ status: 204 }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, create_household_dto_1.CreateHouseholdDto]),
+    __metadata("design:returntype", void 0)
+], HouseholdsController.prototype, "delete", null);
 exports.HouseholdsController = HouseholdsController = __decorate([
     (0, common_1.Controller)('households'),
     (0, swagger_1.ApiBearerAuth)(),

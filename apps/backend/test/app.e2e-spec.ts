@@ -322,4 +322,22 @@ describe('Pantry Manager (e2e)', () => {
       expect(pantry.body.data).toHaveLength(1);
     });
   });
+  describe('household settings', () => {
+    const url = () => `/households/${alice.householdId}`;
+
+    it('Owner renames household successfully', async () => {
+      const res = await http()
+        .patch(url())
+        .set(auth(alice))
+        .send({ name: '  Our flat  ' })
+        .expect(200);
+      expect(res.body.name).toBe('Our flat');
+    });
+
+    it('Empty name 400', () =>
+      http().patch(url()).set(auth(alice)).send({ name: '   ' }).expect(400));
+
+    it('other user receives 404', () =>
+      http().patch(url()).set(auth(bob)).send({ name: 'Hacked' }).expect(404));
+  });
 });
