@@ -146,5 +146,15 @@
       "nameMax": "At most 120 characters",
       "quantity": "Enter a positive number with up to 3 decimals"
     }
+  },
+  "Menu": {
+    "open": "Account menu",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "signOutConfirm": "Sign out of Larder?",
+    "cancel": "Cancel"
   }
 }

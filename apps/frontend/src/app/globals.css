@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #faf7f2;
   --foreground: #1f2a24;
   --surface: #ffffff;
+  --surface-raised: #ffffff;
   --border: #e7e1d6;
   --muted: #5a685f;
   --primary: #2f6b4f;
@@ -17,11 +19,14 @@
   --danger-soft: #fee4e2;
 }
 
+/* Тъмна: по системата, освен ако потребителят не е избрал „светла“ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #121a15;
     --foreground: #e9efea;
     --surface: #1a241e;
+    --surface-raised: #223029;
     --border: #2c3a32;
     --muted: #9db0a4;
     --primary: #5bb68a;
@@ -36,10 +41,31 @@
   }
 }
 
+/* Тъмна: избрана ръчно */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121a15;
+  --foreground: #e9efea;
+  --surface: #1a241e;
+  --surface-raised: #223029;
+  --border: #2c3a32;
+  --muted: #9db0a4;
+  --primary: #5bb68a;
+  --primary-hover: #74c69d;
+  --primary-foreground: #0e1a13;
+  --success: #9fd9bb;
+  --success-soft: #1d3a2b;
+  --warning: #f5c76b;
+  --warning-soft: #3d2f0f;
+  --danger: #f4a29b;
+  --danger-soft: #3d1a17;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
@@ -51,7 +77,9 @@
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  /* оставяш и редовете за шрифтовете от шаблона */
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
