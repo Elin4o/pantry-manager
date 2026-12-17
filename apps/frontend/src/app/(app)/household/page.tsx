@@ -5,6 +5,9 @@ import { useState } from "react";
 import { Button } from "@/components/button";
 import { useHousehold } from "@/features/households/household-provider";
 import { useRenameHousehold } from "@/features/households/queries";
+import { DangerZone } from "@/features/households/danger-zone";
+import { InvitationsSection } from "@/features/households/invitations-section";
+import { MembersSection } from "@/features/households/members-section";
 
 const INPUT =
   "min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20";
@@ -76,6 +79,21 @@ export default function HouseholdPage() {
           </>
         )}
       </section>
+      <MembersSection
+        key={`members-${current.id}`}
+        householdId={current.id}
+        householdName={current.name}
+        isOwner={current.role === "owner"}
+      />
+      {current.role === "owner" && (
+        <InvitationsSection
+          key={`invites-${current.id}`}
+          householdId={current.id}
+        />
+      )}
+      {current.role === "owner" && (
+        <DangerZone key={`danger-${current.id}`} household={current} />
+      )}
     </div>
   );
 }

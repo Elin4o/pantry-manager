@@ -175,6 +175,64 @@
     "create": "Create household",
     "cancel": "Cancel",
     "back": "Back",
+    "error": "Something went wrong. Try again.",
+    "members": {
+      "title": "Members",
+      "you": "You",
+      "role": { "owner": "Owner", "member": "Member" },
+      "remove": "Remove",
+      "removeConfirm": "Remove {name} from this household?",
+      "leave": "Leave household",
+      "leaveConfirm": "Leave “{name}”? You will lose access to its pantry and lists.",
+      "error": "Something went wrong. Try again."
+    },
+    "invitations": {
+      "title": "Invitations",
+      "description": "Share a link or QR code so someone can join this household. Links expire after 7 days.",
+      "uses": "Number of uses",
+      "usesOption": "{count, plural, one {# use} other {# uses}}",
+      "create": "Create invitation",
+      "created": "Invitation created",
+      "oneTime": "This link is shown only once. Copy it or let someone scan the code now.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "done": "Done",
+      "active": "Active invitations",
+      "none": "No active invitations.",
+      "details": "Expires {expires} · {used} of {max} used",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke this invitation? The link will stop working.",
+      "limit": "Too many active invitations. Revoke one first.",
+      "error": "Something went wrong. Try again."
+    },
+    "danger": {
+      "title": "Danger zone",
+      "description": "Deleting a household permanently removes its pantry, shopping lists and memberships. This can't be undone. The owner can't leave, so delete the household instead.",
+      "confirmLabel": "Type “{name}” to confirm",
+      "delete": "Delete household",
+      "deleting": "Deleting...",
+      "error": "Couldn't delete the household. Check the name and try again."
+    }
+  },
+  "NoHousehold": {
+    "title": "You're not in a household",
+    "description": "Create one, or open an invitation link someone sent you.",
+    "nameLabel": "Household name",
+    "create": "Create household",
     "error": "Something went wrong. Try again."
+  },
+  "Join": {
+    "loading": "Loading",
+    "invited": "You've been invited to join",
+    "description": "You'll share its pantry and shopping lists.",
+    "accept": "Join household",
+    "accepting": "Joining...",
+    "signInPrompt": "Sign in or create an account to join.",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "invalid": "This invitation is invalid or has expired.",
+    "full": "This household is full.",
+    "error": "Something went wrong. Try again.",
+    "home": "Go to Larder"
   }
 }

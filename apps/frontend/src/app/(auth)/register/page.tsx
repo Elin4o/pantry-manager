@@ -9,6 +9,7 @@ import { z } from "zod";
 import { Button } from "@/components/button";
 import { TextField } from "@/components/text-field";
 import { useAuth, type AuthError } from "@/features/auth/auth-provider";
+import { useNextParam } from "@/features/auth/next-param";
 
 type Translate = (key: string) => string;
 
@@ -43,6 +44,7 @@ export default function RegisterPage() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) });
+  const { query } = useNextParam();
 
   const onSubmit = handleSubmit(async (values) => {
     setFormError(null);
@@ -102,7 +104,7 @@ export default function RegisterPage() {
         {t.rich("register.haveAccount", {
           link: (chunks) => (
             <Link
-              href="/login"
+              href={`/login${query}`}
               className="font-medium text-primary hover:underline"
             >
               {chunks}

@@ -7,6 +7,7 @@ import { FullPageSpinner } from "@/components/full-page-spinner";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/features/auth/auth-provider";
+import { useNextParam } from "@/features/auth/next-param";
 
 export default function AuthLayout({
   children,
@@ -17,9 +18,11 @@ export default function AuthLayout({
   const { status } = useAuth();
   const router = useRouter();
 
+  const { next } = useNextParam();
+
   useEffect(() => {
-    if (status === "authenticated") router.replace("/");
-  }, [status, router]);
+    if (status === "authenticated") router.replace(next ?? "/");
+  }, [status, router, next]);
 
   if (status !== "anonymous") return <FullPageSpinner />;
 

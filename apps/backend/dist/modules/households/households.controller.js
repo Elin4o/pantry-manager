@@ -76,9 +76,6 @@ let HouseholdsController = class HouseholdsController {
     rename(householdId, dto) {
         return this.householdsService.rename(householdId, dto.name);
     }
-    delete(householdId, dto) {
-        return this.householdsService.delete(householdId, dto.name);
-    }
     listMembers(householdId) {
         return this.householdsService.listMembers(householdId);
     }
@@ -138,17 +135,6 @@ __decorate([
     __metadata("design:paramtypes", [String, create_household_dto_1.CreateHouseholdDto]),
     __metadata("design:returntype", Promise)
 ], HouseholdsController.prototype, "rename", null);
-__decorate([
-    (0, common_1.Delete)(':householdId'),
-    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
-    (0, common_1.HttpCode)(204),
-    openapi.ApiResponse({ status: 204 }),
-    __param(0, (0, common_1.Param)('householdId')),
-    __param(1, (0, common_1.Body)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, create_household_dto_1.CreateHouseholdDto]),
-    __metadata("design:returntype", void 0)
-], HouseholdsController.prototype, "delete", null);
 __decorate([
     (0, common_1.Get)(':householdId/members'),
     (0, common_1.UseGuards)(household_member_guard_1.HouseholdMemberGuard),
