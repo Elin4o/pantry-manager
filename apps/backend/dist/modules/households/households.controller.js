@@ -55,10 +55,14 @@ const create_household_dto_1 = require("./dto/create-household.dto");
 const household_member_guard_1 = require("./guards/household-member.guard");
 const swagger_1 = require("@nestjs/swagger");
 const household_owner_guard_1 = require("./guards/household-owner.guard");
+const invitation_dto_1 = require("./dto/invitation.dto");
+const invitations_service_1 = require("./invitations.service");
 let HouseholdsController = class HouseholdsController {
     householdsService;
-    constructor(householdsService) {
+    invitations;
+    constructor(householdsService, invitations) {
         this.householdsService = householdsService;
+        this.invitations = invitations;
     }
     findMine(user) {
         return this.householdsService.findMine(user.id);
@@ -74,6 +78,27 @@ let HouseholdsController = class HouseholdsController {
     }
     delete(householdId, dto) {
         return this.householdsService.delete(householdId, dto.name);
+    }
+    listMembers(householdId) {
+        return this.householdsService.listMembers(householdId);
+    }
+    removeMember(householdId, memberId) {
+        return this.householdsService.removeMember(householdId, memberId);
+    }
+    leave(householdId, user) {
+        return this.householdsService.leave(householdId, user.id);
+    }
+    remove(householdId, confirmName) {
+        return this.householdsService.remove(householdId, confirmName);
+    }
+    createInvitation(householdId, user, dto) {
+        return this.invitations.create(householdId, user.id, dto);
+    }
+    listInvitations(householdId) {
+        return this.invitations.listActive(householdId);
+    }
+    revokeInvitation(householdId, invitationId) {
+        return this.invitations.revoke(householdId, invitationId);
     }
 };
 exports.HouseholdsController = HouseholdsController;
@@ -124,10 +149,85 @@ __decorate([
     __metadata("design:paramtypes", [String, create_household_dto_1.CreateHouseholdDto]),
     __metadata("design:returntype", void 0)
 ], HouseholdsController.prototype, "delete", null);
+__decorate([
+    (0, common_1.Get)(':householdId/members'),
+    (0, common_1.UseGuards)(household_member_guard_1.HouseholdMemberGuard),
+    openapi.ApiResponse({ status: 200, type: [require("./dto/member.dto").MemberResponseDto] }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "listMembers", null);
+__decorate([
+    (0, common_1.Delete)(':householdId/members/:memberId'),
+    (0, common_1.HttpCode)(204),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 204 }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, common_1.Param)('memberId', common_1.ParseUUIDPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "removeMember", null);
+__decorate([
+    (0, common_1.Post)(':householdId/leave'),
+    (0, common_1.HttpCode)(204),
+    (0, common_1.UseGuards)(household_member_guard_1.HouseholdMemberGuard),
+    openapi.ApiResponse({ status: 204 }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, current_user_decorator_1.CurrentUser)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "leave", null);
+__decorate([
+    openapi.ApiQuery({ name: "confirmName", required: false }),
+    (0, common_1.Delete)(':householdId'),
+    (0, common_1.HttpCode)(204),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 204 }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, common_1.Query)('confirmName')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "remove", null);
+__decorate([
+    (0, common_1.Post)(':householdId/invitations'),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 201, type: require("./dto/invitation.dto").InvitationCreatedDto }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, current_user_decorator_1.CurrentUser)()),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object, invitation_dto_1.CreateInvitationDto]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "createInvitation", null);
+__decorate([
+    (0, common_1.Get)(':householdId/invitations'),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 200, type: [require("./dto/invitation.dto").InvitationSummaryDto] }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "listInvitations", null);
+__decorate([
+    (0, common_1.Delete)(':householdId/invitations/:invitationId'),
+    (0, common_1.HttpCode)(204),
+    (0, common_1.UseGuards)(household_owner_guard_1.HouseholdOwnerGuard),
+    openapi.ApiResponse({ status: 204 }),
+    __param(0, (0, common_1.Param)('householdId')),
+    __param(1, (0, common_1.Param)('invitationId', common_1.ParseUUIDPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", Promise)
+], HouseholdsController.prototype, "revokeInvitation", null);
 exports.HouseholdsController = HouseholdsController = __decorate([
     (0, common_1.Controller)('households'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwtAuthGuard.JwtAuthGuard),
-    __metadata("design:paramtypes", [households_service_1.HouseholdsService])
+    __metadata("design:paramtypes", [households_service_1.HouseholdsService,
+        invitations_service_1.InvitationsService])
 ], HouseholdsController);
 //# sourceMappingURL=households.controller.js.map

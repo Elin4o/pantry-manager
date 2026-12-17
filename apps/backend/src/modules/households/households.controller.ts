@@ -5,8 +5,10 @@ import {
   Get,
   HttpCode,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import * as jwtAuthGuard from '../auth/guards/jwt-auth.guard';
@@ -19,12 +21,22 @@ import { ApiBearerAuth } from '@nestjs/swagger';
 import { HouseholdSummaryDto } from './dto/household-summary.dto';
 import { HouseholdResponseDto } from './dto/household-response.dto';
 import { HouseholdOwnerGuard } from './guards/household-owner.guard';
+import {
+  CreateInvitationDto,
+  InvitationCreatedDto,
+  InvitationSummaryDto,
+} from './dto/invitation.dto';
+import { MemberResponseDto } from './dto/member.dto';
+import { InvitationsService } from './invitations.service';
 
 @Controller('households')
 @ApiBearerAuth()
 @UseGuards(jwtAuthGuard.JwtAuthGuard)
 export class HouseholdsController {
-  constructor(private readonly householdsService: HouseholdsService) {}
+  constructor(
+    private readonly householdsService: HouseholdsService,
+    private readonly invitations: InvitationsService,
+  ) {}
 
   @Get()
   findMine(@CurrentUser() user: AuthUser): Promise<HouseholdSummaryDto[]> {
@@ -56,13 +68,69 @@ export class HouseholdsController {
     return this.householdsService.rename(householdId, dto.name);
   }
 
-  @Delete(':householdId')
-  @UseGuards(HouseholdOwnerGuard)
-  @HttpCode(204)
-  delete(
+  @Get(':householdId/members')
+  @UseGuards(HouseholdMemberGuard)
+  listMembers(
     @Param('householdId') householdId: string,
-    @Body() dto: CreateHouseholdDto,
-  ) {
-    return this.householdsService.delete(householdId, dto.name);
+  ): Promise<MemberResponseDto[]> {
+    return this.householdsService.listMembers(householdId);
+  }
+
+  @Delete(':householdId/members/:memberId')
+  @HttpCode(204)
+  @UseGuards(HouseholdOwnerGuard)
+  removeMember(
+    @Param('householdId') householdId: string,
+    @Param('memberId', ParseUUIDPipe) memberId: string,
+  ): Promise<void> {
+    return this.householdsService.removeMember(householdId, memberId);
+  }
+
+  @Post(':householdId/leave')
+  @HttpCode(204)
+  @UseGuards(HouseholdMemberGuard)
+  leave(
+    @Param('householdId') householdId: string,
+    @CurrentUser() user: AuthUser,
+  ): Promise<void> {
+    return this.householdsService.leave(householdId, user.id);
+  }
+
+  @Delete(':householdId')
+  @HttpCode(204)
+  @UseGuards(HouseholdOwnerGuard)
+  remove(
+    @Param('householdId') householdId: string,
+    @Query('confirmName') confirmName?: string,
+  ): Promise<void> {
+    return this.householdsService.remove(householdId, confirmName);
+  }
+
+  @Post(':householdId/invitations')
+  @UseGuards(HouseholdOwnerGuard)
+  createInvitation(
+    @Param('householdId') householdId: string,
+    @CurrentUser() user: AuthUser,
+    @Body() dto: CreateInvitationDto,
+  ): Promise<InvitationCreatedDto> {
+    return this.invitations.create(householdId, user.id, dto);
+  }
+
+  @Get(':householdId/invitations')
+  @UseGuards(HouseholdOwnerGuard)
+  listInvitations(
+    @Param('householdId') householdId: string,
+  ): Promise<InvitationSummaryDto[]> {
+    return this.invitations.listActive(householdId);
+  }
+
+  @Delete(':householdId/invitations/:invitationId')
+  @HttpCode(204)
+  @UseGuards(HouseholdOwnerGuard)
+  revokeInvitation(
+    @Param('householdId') householdId: string,
+    @Param('invitationId', ParseUUIDPipe) invitationId: string,
+  ): Promise<void> {
+    return this.invitations.revoke(householdId, invitationId);
   }
 }

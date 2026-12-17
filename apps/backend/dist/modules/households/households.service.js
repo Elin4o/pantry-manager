@@ -60,6 +60,50 @@ let HouseholdsService = class HouseholdsService {
         });
         await this.dataSource.manager.remove(household);
     }
+    async listMembers(householdId) {
+        const rows = await this.dataSource.manager.find(household_member_entity_1.HouseholdMember, {
+            where: { householdId },
+            relations: { user: true },
+            order: { createdAt: 'ASC' },
+        });
+        return rows.map((member) => ({
+            id: member.id,
+            userId: member.userId,
+            displayName: member.user.displayName,
+            role: member.role,
+            joinedAt: member.createdAt,
+        }));
+    }
+    async removeMember(householdId, memberId) {
+        const member = await this.dataSource.manager.findOneBy(household_member_entity_1.HouseholdMember, {
+            id: memberId,
+            householdId,
+        });
+        if (!member)
+            throw new common_1.NotFoundException();
+        if (member.role === household_role_enum_1.HouseholdRole.OWNER)
+            throw new common_1.ConflictException('The owner cannot be removed');
+        await this.dataSource.manager.remove(member);
+    }
+    async leave(householdId, userId) {
+        const member = await this.dataSource.manager.findOneBy(household_member_entity_1.HouseholdMember, {
+            householdId,
+            userId,
+        });
+        if (!member)
+            throw new common_1.NotFoundException();
+        if (member.role === household_role_enum_1.HouseholdRole.OWNER)
+            throw new common_1.ConflictException('The owner cannot leave');
+        await this.dataSource.manager.remove(member);
+    }
+    async remove(householdId, confirmName) {
+        const household = await this.dataSource.manager.findOneByOrFail(household_entity_1.Household, {
+            id: householdId,
+        });
+        if (confirmName !== household.name)
+            throw new common_1.BadRequestException('Confirmation name does not match');
+        await this.dataSource.manager.delete(household_entity_1.Household, { id: householdId });
+    }
 };
 exports.HouseholdsService = HouseholdsService;
 exports.HouseholdsService = HouseholdsService = __decorate([

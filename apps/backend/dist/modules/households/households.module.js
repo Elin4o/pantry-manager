@@ -13,14 +13,17 @@ const household_member_entity_1 = require("./entities/household-member.entity");
 const household_entity_1 = require("./entities/household.entity");
 const households_service_1 = require("./households.service");
 const households_controller_1 = require("./households.controller");
+const invitation_entity_1 = require("./entities/invitation.entity");
+const invitations_service_1 = require("./invitations.service");
+const invitations_controller_1 = require("./invitations.controller");
 let HouseholdsModule = class HouseholdsModule {
 };
 exports.HouseholdsModule = HouseholdsModule;
 exports.HouseholdsModule = HouseholdsModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([household_entity_1.Household, household_member_entity_1.HouseholdMember])],
-        providers: [households_service_1.HouseholdsService],
-        controllers: [households_controller_1.HouseholdsController],
+        imports: [typeorm_1.TypeOrmModule.forFeature([household_entity_1.Household, household_member_entity_1.HouseholdMember, invitation_entity_1.Invitation])],
+        providers: [households_service_1.HouseholdsService, invitations_service_1.InvitationsService],
+        controllers: [households_controller_1.HouseholdsController, invitations_controller_1.InvitationsController],
         exports: [typeorm_1.TypeOrmModule],
     })
 ], HouseholdsModule);

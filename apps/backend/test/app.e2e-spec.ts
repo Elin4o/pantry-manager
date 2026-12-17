@@ -3,6 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
+import { ThrottlerGuard } from '@nestjs/throttler';
 
 interface TestUser {
   email: string;
@@ -46,9 +47,11 @@ describe('Pantry Manager (e2e)', () => {
   }
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideGuard(ThrottlerGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
+
     app = moduleRef.createNestApplication();
     configureApp(app);
     await app.init();
@@ -339,5 +342,213 @@ describe('Pantry Manager (e2e)', () => {
 
     it('other user receives 404', () =>
       http().patch(url()).set(auth(bob)).send({ name: 'Hacked' }).expect(404));
+  });
+
+  describe('invitations and members', () => {
+    let householdId: string;
+    let carol: TestUser;
+    let dave: TestUser;
+    let first: { id: string; token: string };
+
+    const base = () => `/households/${householdId}`;
+
+    const invite = async (maxUses?: number) => {
+      const res = await http()
+        .post(`${base()}/invitations`)
+        .set(auth(alice))
+        .send(maxUses ? { maxUses } : {})
+        .expect(201);
+      return res.body as { id: string; token: string; maxUses: number };
+    };
+
+    const accept = (token: string, user: TestUser) =>
+      http().post(`/invitations/${token}/accept`).set(auth(user));
+
+    const members = async (user: TestUser) =>
+      (await http().get(`${base()}/members`).set(auth(user)).expect(200))
+        .body as {
+        id: string;
+        userId: string;
+        role: string;
+      }[];
+
+    const usedCount = async (invitationId: string) => {
+      const list = await http()
+        .get(`${base()}/invitations`)
+        .set(auth(alice))
+        .expect(200);
+      return (list.body as { id: string; usedCount: number }[]).find(
+        (i) => i.id === invitationId,
+      )?.usedCount;
+    };
+
+    beforeAll(async () => {
+      const created = await http()
+        .post('/households')
+        .set(auth(alice))
+        .send({ name: 'Invites' })
+        .expect(201);
+      householdId = created.body.id as string;
+      carol = await signUp('carol');
+      dave = await signUp('dave');
+    });
+
+    it('creates an invitation and exposes the token only once', async () => {
+      first = await invite();
+      expect(first.token).toHaveLength(43);
+
+      const list = await http()
+        .get(`${base()}/invitations`)
+        .set(auth(alice))
+        .expect(200);
+      const item = (list.body as { id: string }[]).find(
+        (i) => i.id === first.id,
+      );
+      expect(item).toBeDefined();
+      expect(item).not.toHaveProperty('token');
+      expect(await usedCount(first.id)).toBe(0);
+    });
+
+    it('previews an invitation publicly and reveals only the household name', async () => {
+      const res = await http().get(`/invitations/${first.token}`).expect(200);
+      expect(res.body).toEqual({ householdName: 'Invites' });
+
+      await http().get('/invitations/not-a-token').expect(404);
+      await http()
+        .get(`/invitations/${'A'.repeat(43)}`)
+        .expect(404);
+    });
+
+    it('requires authentication to accept an invitation', () =>
+      http().post(`/invitations/${first.token}/accept`).expect(401));
+
+    it('lets a new user join and counts the use only once', async () => {
+      const joined = await accept(first.token, bob).expect(200);
+      expect(joined.body).toEqual({ householdId, alreadyMember: false });
+
+      const again = await accept(first.token, bob).expect(200);
+      expect(again.body).toEqual({ householdId, alreadyMember: true });
+
+      expect(await usedCount(first.id)).toBe(1);
+    });
+
+    it('does not change anything when the owner accepts their own invitation', async () => {
+      const res = await accept(first.token, alice).expect(200);
+      expect(res.body).toEqual({ householdId, alreadyMember: true });
+      expect(await usedCount(first.id)).toBe(1);
+    });
+
+    it('lists members with roles, but only to members', async () => {
+      const list = await members(alice);
+      expect(list.map((m) => m.role)).toEqual(['owner', 'member']);
+
+      await members(bob);
+      await http().get(`${base()}/members`).set(auth(carol)).expect(404);
+    });
+
+    it('prevents a regular member from managing the household', async () => {
+      const owner = (await members(alice)).find((m) => m.role === 'owner');
+
+      await http()
+        .post(`${base()}/invitations`)
+        .set(auth(bob))
+        .send({})
+        .expect(403);
+      await http().get(`${base()}/invitations`).set(auth(bob)).expect(403);
+      await http()
+        .patch(base())
+        .set(auth(bob))
+        .send({ name: 'Hacked' })
+        .expect(403);
+      await http()
+        .delete(`${base()}/members/${owner?.id}`)
+        .set(auth(bob))
+        .expect(403);
+      await http()
+        .delete(`${base()}?confirmName=Invites`)
+        .set(auth(bob))
+        .expect(403);
+    });
+
+    it('does not allow a single-use invitation to be used twice', async () => {
+      const single = await invite(1);
+      await accept(single.token, carol).expect(200);
+      await accept(single.token, dave).expect(404);
+    });
+
+    it('never exceeds the use limit under concurrent accepts', async () => {
+      const users = await Promise.all([
+        signUp('e1'),
+        signUp('e2'),
+        signUp('e3'),
+      ]);
+      const limited = await invite(2);
+
+      const results = await Promise.all(
+        users.map((user) => accept(limited.token, user)),
+      );
+      expect(results.map((r) => r.status).sort()).toEqual([200, 200, 404]);
+    });
+
+    it('stops a revoked invitation from working', async () => {
+      const revoked = await invite();
+      await http()
+        .delete(`${base()}/invitations/${revoked.id}`)
+        .set(auth(alice))
+        .expect(204);
+
+      await http().get(`/invitations/${revoked.token}`).expect(404);
+      await accept(revoked.token, dave).expect(404);
+    });
+
+    it('lets the owner remove a member, but not themselves', async () => {
+      const list = await members(alice);
+      const owner = list.find((m) => m.role === 'owner');
+      const removable = list.filter((m) => m.role === 'member');
+      const target = removable[removable.length - 1]; // the most recent joiner, so bob stays
+      expect(target).toBeDefined();
+
+      await http()
+        .delete(`${base()}/members/${target.id}`)
+        .set(auth(alice))
+        .expect(204);
+      await http()
+        .delete(`${base()}/members/${owner?.id}`)
+        .set(auth(alice))
+        .expect(409);
+    });
+
+    it('lets a member leave, but not the owner', async () => {
+      await http().post(`${base()}/leave`).set(auth(bob)).expect(204);
+      await http().get(base()).set(auth(bob)).expect(404);
+
+      await http().post(`${base()}/leave`).set(auth(alice)).expect(409);
+    });
+
+    it('requires the exact name to delete a household and removes its invitations', async () => {
+      const pending = await invite();
+
+      await http()
+        .delete(`${base()}?confirmName=wrong`)
+        .set(auth(alice))
+        .expect(400);
+      const name = await http().get(base()).set(auth(alice));
+      const res = await http()
+        .delete(`${base()}?confirmName=Invites`)
+        .set(auth(alice));
+
+      expect({
+        status: res.status,
+        body: res.body,
+        household: name.body.name,
+      }).toEqual({
+        status: 204,
+        body: {},
+        household: 'Invites',
+      });
+
+      await http().get(base()).set(auth(alice)).expect(404);
+      await http().get(`/invitations/${pending.token}`).expect(404);
+    });
   });
 });
