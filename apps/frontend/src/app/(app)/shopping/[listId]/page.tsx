@@ -17,6 +17,7 @@ import {
   useTransferBought,
   useUpdateListItem,
 } from "@/features/shopping/queries";
+import { useConfirm } from "@/components/confirm-dialog";
 
 export default function ShoppingListPage() {
   const t = useTranslations("Shopping");
@@ -37,6 +38,8 @@ export default function ShoppingListPage() {
   const deleteItem = useDeleteListItem(current.id, listId);
   const deleteList = useDeleteList(current.id);
   const transfer = useTransferBought(current.id, listId);
+
+  const confirm = useConfirm();
 
   const back = (
     <Link
@@ -95,12 +98,17 @@ export default function ShoppingListPage() {
         <IconButton
           label={t("deleteList")}
           disabled={deleteList.isPending}
-          onClick={() => {
-            if (window.confirm(t("confirmDelete"))) {
+          onClick={async () => {
+            const ok = await confirm({
+              title: t("deleteList"),
+              description: t("confirmDelete"),
+              confirmLabel: t("deleteList"),
+              tone: "danger",
+            });
+            if (ok)
               deleteList.mutate(list.id, {
                 onSuccess: () => router.replace("/shopping"),
               });
-            }
           }}
         >
           <Trash2 className="size-4" aria-hidden />

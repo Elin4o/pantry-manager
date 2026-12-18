@@ -3,7 +3,9 @@
   "Common": {
     "loading": "Loading",
     "loadError": "Couldn't load your data. Try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss"
   },
   "Language": { "label": "Language" },
   "Auth": {
@@ -60,6 +62,9 @@
     "emptyDescription": "Items you add will show up here, with quantities and expiry dates.",
     "quantity": "{quantity, number} {unit}",
     "packaged": "{quantity, number} × {size, number} {unit}",
+    "toastUsed": "Used: “{name}”",
+    "toastDiscarded": "Thrown away: “{name}”",
+    "undo": "Undo",
     "view": {
       "stock": "In stock",
       "expiring": "Expiring soon",

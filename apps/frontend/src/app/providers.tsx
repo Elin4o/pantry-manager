@@ -3,6 +3,8 @@ import { getLocale, getMessages } from "next-intl/server";
 import { AuthProvider } from "@/features/auth/auth-provider";
 import { HtmlLang } from "@/components/html-lang";
 import { QueryProvider } from "@/components/query-provider";
+import { ToastProvider } from "@/components/toast";
+import { ConfirmProvider } from "@/components/confirm-dialog";
 
 export async function Providers({ children }: { children: React.ReactNode }) {
   const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
@@ -10,7 +12,11 @@ export async function Providers({ children }: { children: React.ReactNode }) {
     <NextIntlClientProvider locale={locale} messages={messages}>
       <HtmlLang />
       <QueryProvider>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <ConfirmProvider>{children}</ConfirmProvider>
+          </ToastProvider>
+        </AuthProvider>
       </QueryProvider>
     </NextIntlClientProvider>
   );

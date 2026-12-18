@@ -10,6 +10,7 @@ import {
   useInvitations,
   useRevokeInvitation,
 } from "./queries";
+import { useConfirm } from "@/components/confirm-dialog";
 
 interface CreatedInvitation {
   link: string;
@@ -26,6 +27,7 @@ export function InvitationsSection({ householdId }: { householdId: string }) {
   const [maxUses, setMaxUses] = useState(5);
   const [created, setCreated] = useState<CreatedInvitation | null>(null);
   const [copied, setCopied] = useState(false);
+  const confirm = useConfirm();
 
   const date = (value: string) =>
     format.dateTime(new Date(value), { dateStyle: "medium" });
@@ -150,9 +152,14 @@ export function InvitationsSection({ householdId }: { householdId: string }) {
                 variant="secondary"
                 className="text-danger"
                 disabled={revoke.isPending}
-                onClick={() => {
-                  if (window.confirm(t("revokeConfirm")))
-                    revoke.mutate(invitation.id);
+                onClick={async () => {
+                  const ok = await confirm({
+                    title: t("revoke"),
+                    description: t("revokeConfirm"),
+                    confirmLabel: t("revoke"),
+                    tone: "danger",
+                  });
+                  if (ok) revoke.mutate(invitation.id);
                 }}
               >
                 {t("revoke")}

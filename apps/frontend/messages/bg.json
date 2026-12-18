@@ -3,7 +3,9 @@
   "Common": {
     "loading": "Зареждане",
     "loadError": "Данните не можаха да се заредят. Опитай пак.",
-    "retry": "Опитай пак"
+    "retry": "Опитай пак",
+    "cancel": "Отказ",
+    "dismiss": "Затвори"
   },
   "Language": { "label": "Език" },
   "Auth": {
@@ -60,6 +62,9 @@
     "emptyDescription": "Продуктите, които добавиш, ще се появят тук с количества и срокове на годност.",
     "quantity": "{quantity, number} {unit}",
     "packaged": "{quantity, number} × {size, number} {unit}",
+    "toastUsed": "Изразходвано: „{name}“",
+    "toastDiscarded": "Изхвърлено: „{name}“",
+    "undo": "Върни",
     "view": {
       "stock": "В наличност",
       "expiring": "Изтичащи скоро",

@@ -14,6 +14,7 @@ import {
 } from "@/features/pantry/queries";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { ListSkeleton } from "@/components/list-skeleton";
+import { useToast } from "@/components/toast";
 
 type View = "stock" | "expiring" | "consumed" | "discarded";
 
@@ -64,6 +65,7 @@ export default function PantryPage() {
   });
   const changeStatus = useChangeItemStatus(current.id);
   const isHistory = view === "consumed" || view === "discarded";
+  const toast = useToast();
 
   return (
     <>
@@ -143,7 +145,28 @@ export default function PantryPage() {
                   changeStatus.variables?.id === item.id
                 }
                 onChangeStatus={(status) =>
-                  changeStatus.mutate({ id: item.id, status })
+                  changeStatus.mutate(
+                    { id: item.id, status },
+                    {
+                      onSuccess: () => {
+                        if (status === "active") return;
+                        toast({
+                          message: t(
+                            status === "consumed"
+                              ? "toastUsed"
+                              : "toastDiscarded",
+                            { name: item.name },
+                          ),
+                          actionLabel: t("undo"),
+                          onAction: () =>
+                            changeStatus.mutate({
+                              id: item.id,
+                              status: "active",
+                            }),
+                        });
+                      },
+                    },
+                  )
                 }
               />
             ))}

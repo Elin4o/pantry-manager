@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/button";
 import { useAuth } from "@/features/auth/auth-provider";
 import { useLeaveHousehold, useMembers, useRemoveMember } from "./queries";
+import { useConfirm } from "@/components/confirm-dialog";
 
 interface MembersSectionProps {
   householdId: string;
@@ -23,6 +24,7 @@ export function MembersSection({
   const { data, isPending, isError } = useMembers(householdId);
   const remove = useRemoveMember(householdId);
   const leave = useLeaveHousehold(householdId);
+  const confirm = useConfirm();
 
   return (
     <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
@@ -59,14 +61,16 @@ export function MembersSection({
                   variant="secondary"
                   className="text-danger"
                   disabled={remove.isPending}
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        t("removeConfirm", { name: member.displayName }),
-                      )
-                    ) {
-                      remove.mutate(member.id);
-                    }
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: t("remove"),
+                      description: t("removeConfirm", {
+                        name: member.displayName,
+                      }),
+                      confirmLabel: t("remove"),
+                      tone: "danger",
+                    });
+                    if (ok) remove.mutate(member.id);
                   }}
                 >
                   {t("remove")}
@@ -88,10 +92,15 @@ export function MembersSection({
           variant="secondary"
           className="mt-4 text-danger"
           disabled={leave.isPending}
-          onClick={() => {
-            if (window.confirm(t("leaveConfirm", { name: householdName }))) {
+          onClick={async () => {
+            const ok = await confirm({
+              title: t("leave"),
+              description: t("leaveConfirm", { name: householdName }),
+              confirmLabel: t("leave"),
+              tone: "danger",
+            });
+            if (ok)
               leave.mutate(undefined, { onSuccess: () => router.replace("/") });
-            }
           }}
         >
           {t("leave")}

@@ -1,12 +1,14 @@
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "danger";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
   secondary:
     "border border-border bg-surface text-foreground hover:bg-background",
+  danger:
+    "bg-danger-solid text-danger-solid-foreground shadow-card hover:opacity-90",
 };
 
 export function buttonClasses(

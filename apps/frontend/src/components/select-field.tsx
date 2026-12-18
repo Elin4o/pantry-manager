@@ -1,4 +1,5 @@
 import { useId, type ComponentProps } from "react";
+import { fieldClasses } from "./field-styles";
 
 interface SelectFieldProps extends ComponentProps<"select"> {
   label: string;
@@ -21,12 +22,17 @@ export function SelectField({
       <select
         id={id}
         aria-invalid={error ? true : undefined}
-        className={`rounded-lg border bg-surface px-3 py-2 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 ${error ? "border-danger" : "border-border"} ${className}`}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={fieldClasses(Boolean(error), className)}
         {...props}
       >
         {children}
       </select>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && (
+        <p id={`${id}-error`} className="text-sm text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

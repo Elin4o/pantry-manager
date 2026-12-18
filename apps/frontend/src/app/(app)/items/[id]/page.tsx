@@ -18,6 +18,7 @@ import {
   usePantryItem,
   useUpdatePantryItem,
 } from "@/features/pantry/queries";
+import { useConfirm } from "@/components/confirm-dialog";
 
 export default function EditItemPage() {
   const t = useTranslations("Pantry.form");
@@ -35,6 +36,8 @@ export default function EditItemPage() {
   } = usePantryItem(current.id, id);
   const update = useUpdatePantryItem(current.id, id);
   const remove = useDeletePantryItem(current.id);
+
+  const confirm = useConfirm();
 
   const back = (
     <Link
@@ -107,10 +110,15 @@ export default function EditItemPage() {
           variant="secondary"
           className="text-danger sm:ml-auto"
           disabled={remove.isPending}
-          onClick={() => {
-            if (window.confirm(t("confirmDelete"))) {
+          onClick={async () => {
+            const ok = await confirm({
+              title: t("delete"),
+              description: t("confirmDelete"),
+              confirmLabel: t("delete"),
+              tone: "danger",
+            });
+            if (ok)
               remove.mutate(item.id, { onSuccess: () => router.replace("/") });
-            }
           }}
         >
           {t("delete")}

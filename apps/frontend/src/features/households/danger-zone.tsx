@@ -46,8 +46,9 @@ export function DangerZone({
           </p>
         )}
         <Button
+          variant="danger"
           disabled={typed !== household.name || remove.isPending}
-          className="self-start bg-danger text-white hover:opacity-90"
+          className="self-start"
         >
           {remove.isPending ? t("deleting") : t("delete")}
         </Button>

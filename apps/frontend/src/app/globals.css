@@ -17,6 +17,8 @@
   --warning-soft: #f8ebc0;
   --danger: #b42318;
   --danger-soft: #fbe3df;
+  --danger-solid: #b42318;
+  --danger-solid-foreground: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,6 +39,8 @@
     --warning-soft: #3d2f0f;
     --danger: #f4a29b;
     --danger-soft: #3d1a17;
+    --danger-solid: #f4938a;
+    --danger-solid-foreground: #2b0e0b;
   }
 }
 
@@ -57,6 +61,8 @@
   --warning-soft: #3d2f0f;
   --danger: #f4a29b;
   --danger-soft: #3d1a17;
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-solid-foreground: var(--danger-solid-foreground);
 }
 
 @theme inline {
