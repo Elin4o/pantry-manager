@@ -2,24 +2,23 @@
 
 :root {
   color-scheme: light;
-  --background: #faf7f2;
+  --background: #f6f1e7;
   --foreground: #1f2a24;
-  --surface: #ffffff;
+  --surface: #fffdf8;
   --surface-raised: #ffffff;
-  --border: #e7e1d6;
+  --border: #e2d9c8;
   --muted: #5a685f;
   --primary: #2f6b4f;
   --primary-hover: #255840;
   --primary-foreground: #ffffff;
   --success: #1f4d38;
-  --success-soft: #e3f1ea;
+  --success-soft: #e1eee4;
   --warning: #92400e;
-  --warning-soft: #fef3c7;
+  --warning-soft: #f8ebc0;
   --danger: #b42318;
-  --danger-soft: #fee4e2;
+  --danger-soft: #fbe3df;
 }
 
-/* Тъмна: по системата, освен ако потребителят не е избрал „светла“ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
@@ -41,7 +40,6 @@
   }
 }
 
-/* Тъмна: избрана ръчно */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #121a15;
@@ -78,11 +76,102 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@theme {
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+
+  --shadow-card: 0 1px 2px rgb(58 46 26 / 0.07), 0 0 0 1px rgb(58 46 26 / 0.02);
+  --shadow-popover:
+    0 12px 32px -8px rgb(58 46 26 / 0.22), 0 2px 6px rgb(58 46 26 / 0.08);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop-in: pop-in 160ms var(--ease-soft);
+  --animate-fade-in: fade-in 200ms var(--ease-soft);
+  --animate-slide-up: slide-up 220ms var(--ease-soft);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 106.25%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

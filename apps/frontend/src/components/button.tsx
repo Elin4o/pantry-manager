@@ -3,7 +3,8 @@ import type { ComponentProps } from "react";
 type Variant = "primary" | "secondary";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+  primary:
+    "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
   secondary:
     "border border-border bg-surface text-foreground hover:bg-background",
 };
@@ -12,7 +13,7 @@ export function buttonClasses(
   variant: Variant = "primary",
   className = "",
 ): string {
-  return `inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${className}`;
+  return `inline-flex min-h-9 select-none items-center justify-center gap-2 rounded-control px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 ease-soft active:scale-[0.98] pointer-coarse:min-h-11 disabled:opacity-50 disabled:active:scale-100 ${VARIANTS[variant]} ${className}`;
 }
 
 export function Button({

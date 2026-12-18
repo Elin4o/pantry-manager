@@ -10,7 +10,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`rounded-lg p-2 text-muted transition-colors hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50 ${className}`}
+      className={`inline-flex size-9 items-center justify-center rounded-control text-muted transition-[color,background-color,transform] duration-150 ease-soft hover:bg-background hover:text-foreground active:scale-95 disabled:opacity-50 disabled:active:scale-100 pointer-coarse:size-11 ${className}`}
       {...props}
     />
   );
