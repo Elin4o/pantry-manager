@@ -34,7 +34,7 @@ export function HouseholdSwitcher() {
       {open && (
         <div
           id={panelId}
-          className="absolute left-0 z-20 mt-4 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-2 shadow-xl shadow-black/10"
+          className="absolute left-0 z-20 mt-4 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-2 shadow-xl shadow-black/10 origin-top-left animate-pop-in"
         >
           <p className="px-2 pb-1 pt-1 text-xs font-medium text-muted">
             {t("yourHouseholds")}

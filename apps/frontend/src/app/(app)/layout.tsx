@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { FullPageSpinner } from "@/components/full-page-spinner";
 import { Logo } from "@/components/logo";
@@ -13,6 +13,7 @@ import { UserMenu } from "@/components/user-menu";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, status } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (status === "anonymous") router.replace("/login");
@@ -33,8 +34,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <UserMenu />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-32">
-          {children}
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-32 sm:pb-6">
+          <div key={pathname} className="animate-fade-in">
+            {children}
+          </div>
         </main>
         <BottomNav />
       </div>

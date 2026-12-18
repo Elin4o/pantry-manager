@@ -19,7 +19,7 @@ export function PantrySummary({
   if (isPending)
     return (
       <div
-        className="mt-2 h-5 w-56 animate-pulse rounded bg-border"
+        className="mt-2 h-5 w-56 skeleton rounded bg-border"
         aria-hidden="true"
       />
     );

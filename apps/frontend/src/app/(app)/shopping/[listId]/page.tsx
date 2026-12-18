@@ -18,6 +18,9 @@ import {
   useUpdateListItem,
 } from "@/features/shopping/queries";
 import { useConfirm } from "@/components/confirm-dialog";
+import { AnimatePresence } from "motion/react";
+import { AnimatedListItem } from "@/components/animated-list-item";
+import { StrikeText } from "@/components/strike-text";
 
 export default function ShoppingListPage() {
   const t = useTranslations("Shopping");
@@ -132,44 +135,50 @@ export default function ShoppingListPage() {
         {list.items.length === 0 ? (
           <p className="py-12 text-center text-muted">{t("emptyItems")}</p>
         ) : (
-          <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
-            {list.items.map((item) => (
-              <li key={item.id} className="flex items-center gap-3 px-4 py-3">
-                <input
-                  type="checkbox"
-                  checked={item.isCompleted}
-                  aria-label={t("markBought", { name: item.name })}
-                  onChange={() => {
-                    transfer.reset();
-                    updateItem.mutate({
-                      itemId: item.id,
-                      changes: { isCompleted: !item.isCompleted },
-                    });
-                  }}
-                  className="size-5 shrink-0 accent-primary"
-                />
-                <span
-                  className={`min-w-0 flex-1 truncate ${item.isCompleted ? "text-muted line-through" : ""}`}
-                >
-                  {item.name}
-                </span>
-                {!(item.quantity === 1 && item.unit === "piece") && (
-                  <span className="shrink-0 text-sm text-muted">
-                    {t("quantityLabel", {
-                      quantity: item.quantity,
-                      unit: units(item.unit),
-                    })}
-                  </span>
-                )}
-                <IconButton
-                  label={t("removeItem", { name: item.name })}
-                  disabled={deleteItem.isPending}
-                  onClick={() => deleteItem.mutate(item.id)}
-                >
-                  <Trash2 className="size-4" aria-hidden />
-                </IconButton>
-              </li>
-            ))}
+          <ul className="divide-y divide-border/70 overflow-hidden rounded-card bg-surface shadow-card">
+            <AnimatePresence initial={false}>
+              {list.items.map((item) => (
+                <AnimatedListItem key={item.id}>
+                  <div className="flex items-center gap-3 px-4 py-3">
+                    <label className="-m-2.5 flex cursor-pointer items-center p-2.5">
+                      <input
+                        type="checkbox"
+                        className="checkbox"
+                        checked={item.isCompleted}
+                        aria-label={t("markBought", { name: item.name })}
+                        onChange={() => {
+                          transfer.reset();
+                          updateItem.mutate({
+                            itemId: item.id,
+                            changes: { isCompleted: !item.isCompleted },
+                          });
+                        }}
+                      />
+                    </label>
+                    <span className="min-w-0 flex-1">
+                      <StrikeText done={item.isCompleted}>
+                        {item.name}
+                      </StrikeText>
+                    </span>
+                    {!(item.quantity === 1 && item.unit === "piece") && (
+                      <span className="shrink-0 text-sm tabular-nums text-muted">
+                        {t("quantityLabel", {
+                          quantity: item.quantity,
+                          unit: units(item.unit),
+                        })}
+                      </span>
+                    )}
+                    <IconButton
+                      label={t("removeItem", { name: item.name })}
+                      disabled={deleteItem.isPending}
+                      onClick={() => deleteItem.mutate(item.id)}
+                    >
+                      <Trash2 className="size-4" aria-hidden />
+                    </IconButton>
+                  </div>
+                </AnimatedListItem>
+              ))}
+            </AnimatePresence>
           </ul>
         )}
       </div>

@@ -18,6 +18,7 @@ import {
   type PantryFilters,
 } from "@/features/pantry/queries";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
+import { AnimatePresence } from "motion/react";
 
 type View = "stock" | "expiring" | "consumed" | "discarded";
 
@@ -165,41 +166,46 @@ export default function PantryPage() {
             </div>
           )
         ) : (
-          <ul className="divide-y divide-border/70 overflow-hidden rounded-card bg-surface shadow-card">
-            {data.data.map((item) => (
-              <PantryRow
-                key={item.id}
-                item={item}
-                pending={
-                  changeStatus.isPending &&
-                  changeStatus.variables?.id === item.id
-                }
-                onChangeStatus={(status) =>
-                  changeStatus.mutate(
-                    { id: item.id, status },
-                    {
-                      onSuccess: () => {
-                        if (status === "active") return;
-                        toast({
-                          message: t(
-                            status === "consumed"
-                              ? "toastUsed"
-                              : "toastDiscarded",
-                            { name: item.name },
-                          ),
-                          actionLabel: t("undo"),
-                          onAction: () =>
-                            changeStatus.mutate({
-                              id: item.id,
-                              status: "active",
-                            }),
-                        });
+          <ul
+            key={`${current.id}-${view}`}
+            className="divide-y divide-border/70 overflow-hidden rounded-card bg-surface shadow-card"
+          >
+            <AnimatePresence initial={false}>
+              {data.data.map((item) => (
+                <PantryRow
+                  key={item.id}
+                  item={item}
+                  pending={
+                    changeStatus.isPending &&
+                    changeStatus.variables?.id === item.id
+                  }
+                  onChangeStatus={(status) =>
+                    changeStatus.mutate(
+                      { id: item.id, status },
+                      {
+                        onSuccess: () => {
+                          if (status === "active") return;
+                          toast({
+                            message: t(
+                              status === "consumed"
+                                ? "toastUsed"
+                                : "toastDiscarded",
+                              { name: item.name },
+                            ),
+                            actionLabel: t("undo"),
+                            onAction: () =>
+                              changeStatus.mutate({
+                                id: item.id,
+                                status: "active",
+                              }),
+                          });
+                        },
                       },
-                    },
-                  )
-                }
-              />
-            ))}
+                    )
+                  }
+                />
+              ))}
+            </AnimatePresence>
           </ul>
         )}
       </div>

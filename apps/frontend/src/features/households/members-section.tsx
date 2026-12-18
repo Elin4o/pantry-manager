@@ -32,7 +32,7 @@ export function MembersSection({
 
       {isPending && (
         <div
-          className="mt-4 h-10 animate-pulse rounded bg-border"
+          className="mt-4 h-10 skeleton rounded bg-border"
           aria-busy="true"
         />
       )}

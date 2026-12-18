@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^7.0.13",
     "@tanstack/react-query": "^5.108.7",
     "lucide-react": "^1.91.0",
+    "motion": "^15.0.3",
     "next": "16.5.0",
     "next-intl": "^4.17.2",
     "openapi-fetch": "^0.17.0",

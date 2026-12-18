@@ -142,7 +142,7 @@ export function UserMenu() {
       {open && (
         <div
           id={panelId}
-          className="absolute right-0 z-20 mt-4 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-3 shadow-xl shadow-black/10"
+          className="absolute right-0 z-20 mt-4 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-3 shadow-xl shadow-black/10 origin-top-right animate-pop-in"
         >
           <div className="border-b border-border px-1 pb-3">
             <p className="truncate font-medium">{user.displayName}</p>
