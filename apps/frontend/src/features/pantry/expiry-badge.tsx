@@ -9,10 +9,17 @@ import {
 } from "./expiry";
 
 const TONE_CLASSES: Record<ExpiryTone, string> = {
-  danger: "bg-danger-soft text-danger",
-  warning: "bg-warning-soft text-warning",
-  ok: "bg-success-soft text-success",
-  none: "bg-border text-muted",
+  danger: "border-danger/40 bg-danger-soft text-danger",
+  warning: "border-warning/40 bg-warning-soft text-warning",
+  ok: "border-success/30 bg-success-soft text-success",
+  none: "border-border text-muted",
+};
+
+export const STRIPE_CLASSES: Record<ExpiryTone, string> = {
+  danger: "border-l-danger",
+  warning: "border-l-warning",
+  ok: "border-l-success/50",
+  none: "border-l-border",
 };
 
 export function ExpiryBadge({
@@ -38,7 +45,7 @@ export function ExpiryBadge({
 
   return (
     <span
-      className={`shrink-0 rounded-md px-2 py-1 text-xs font-medium ${TONE_CLASSES[expiryTone(days)]}`}
+      className={`inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider ${TONE_CLASSES[expiryTone(days)]}`}
     >
       {label}
     </span>

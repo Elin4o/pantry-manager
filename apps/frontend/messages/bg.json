@@ -58,13 +58,20 @@
     "add": "Добави продукт",
     "searchPlaceholder": "Търси продукти",
     "noResults": "Няма продукти по тези филтри.",
-    "emptyTitle": "Килерът ти е празен",
-    "emptyDescription": "Продуктите, които добавиш, ще се появят тук с количества и срокове на годност.",
     "quantity": "{quantity, number} {unit}",
     "packaged": "{quantity, number} × {size, number} {unit}",
     "toastUsed": "Изразходвано: „{name}“",
     "toastDiscarded": "Изхвърлено: „{name}“",
     "undo": "Върни",
+    "emptyTitle": "Рафтът е празен",
+    "emptyDescription": "Добави какво си купил и Larder ще следи срока на годност.",
+    "summary": {
+      "fresh": "Всичко в килера изглежда свежо.",
+      "soon": "{count, plural, one {# продукт изтича} other {# продукта изтичат}} до 3 дни.",
+      "expired": "{count, plural, one {# продукт е с изтекъл срок} other {# продукта са с изтекъл срок}}.",
+      "both": "Изтекли: {expired}, още {soon} изтичат до 3 дни.",
+      "show": "Покажи"
+    },
     "view": {
       "stock": "В наличност",
       "expiring": "Изтичащи скоро",

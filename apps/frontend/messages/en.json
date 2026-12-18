@@ -58,13 +58,20 @@
     "add": "Add item",
     "searchPlaceholder": "Search items",
     "noResults": "No items match your filters.",
-    "emptyTitle": "Your pantry is empty",
-    "emptyDescription": "Items you add will show up here, with quantities and expiry dates.",
     "quantity": "{quantity, number} {unit}",
     "packaged": "{quantity, number} × {size, number} {unit}",
     "toastUsed": "Used: “{name}”",
     "toastDiscarded": "Thrown away: “{name}”",
     "undo": "Undo",
+    "emptyTitle": "Nothing on the shelf yet",
+    "emptyDescription": "Add what you bring home and Larder will keep an eye on the dates.",
+    "summary": {
+      "fresh": "Everything in your pantry looks fresh.",
+      "soon": "{count, plural, one {# item expires} other {# items expire}} within 3 days.",
+      "expired": "{count, plural, one {# item has expired} other {# items have expired}}.",
+      "both": "{expired} expired, {soon} more expiring within 3 days.",
+      "show": "Show"
+    },
     "view": {
       "stock": "In stock",
       "expiring": "Expiring soon",
